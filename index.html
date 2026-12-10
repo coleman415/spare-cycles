@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spare cycles, open problems</title>
+  <meta name="description" content="Directing spare personal AI subscription headroom at machine-checked mathematics and physics libraries in Lean 4.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-tint: #F5F4EE;
+      --callout-bg: #F2F6F3;
+      --border: #E5E4DE;
+      --border-soft: #EEEDE8;
+      --ink: #191919;
+      --ink-secondary: #333330;
+      --muted: #555550;
+      --faint: #76756E;
+      --accent: #2D6A4F;
+      --accent-deep: #1B4332;
+      --accent-underline: rgba(45, 106, 79, 0.36);
+
+      --pill-merged-bg: #E6F4EA;
+      --pill-merged-fg: #1B4332;
+      --pill-open-bg: #FDF3DC;
+      --pill-open-fg: #7A4B08;
+      --pill-queued-bg: #EFECE6;
+      --pill-queued-fg: #4B4A44;
+      --pill-paused-bg: #F1F0EC;
+      --pill-paused-fg: #6A6962;
+
+      --code-bg: #111C17;
+      --code-header: #16241E;
+      --code-border: #23382E;
+      --code-ink: #EAECE6;
+      --code-kw: #8CE0B5;
+      --code-cm: #7D9A8C;
+      --code-fn: #D4F1E2;
+      --code-ty: #A8D8D0;
+      --code-num: #E6D3A3;
+      --code-op: #9FB9AC;
+
+      --font-serif: 'Newsreader', 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+
+      --radius: 10px;
+      --prose: 720px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .page {
+      width: 100%;
+      max-width: calc(var(--prose) + 48px);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+
+    .table-block {
+      margin: 26px 0 0;
+    }
+
+    .table-block + .table-block {
+      margin-top: 32px;
+    }
+
+    /* Typography */
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 12px;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 5vw, 3rem);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin: 0 0 18px;
+      font-optical-sizing: auto;
+    }
+
+    .lead {
+      font-size: 1.06rem;
+      line-height: 1.68;
+      color: var(--ink-secondary);
+      margin: 0 0 28px;
+      max-width: 64ch;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 500;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-top: 0;
+      margin-bottom: 14px;
+      font-optical-sizing: auto;
+    }
+
+    h3 {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 14px;
+      color: var(--ink-secondary);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    a {
+      color: var(--accent-deep);
+      text-decoration: underline;
+      text-decoration-color: var(--accent-underline);
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: color 120ms ease, text-decoration-color 120ms ease;
+    }
+
+    a:hover {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+
+    :not(pre) > code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: var(--surface-tint);
+      color: var(--ink);
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border-soft);
+    }
+
+    pre code {
+      font-family: inherit;
+      font-size: inherit;
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+    }
+
+    /* Sections */
+    section {
+      margin-top: 52px;
+    }
+
+    .section-rule {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin-top: 48px;
+      margin-bottom: 0;
+    }
+
+    /* Hero Lean 4 Code Card */
+    .code-card {
+      background: var(--code-bg);
+      border: 1px solid var(--code-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin: 0 0 10px;
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      background: var(--code-header);
+      border-bottom: 1px solid var(--code-border);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #B4C8BD;
+    }
+
+    .code-file {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      word-break: break-all;
+    }
+
+    .code-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #67C596;
+      flex-shrink: 0;
+    }
+
+    .code-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .code-badge {
+      background: rgba(140, 224, 181, 0.14);
+      color: #9EE7C2;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      letter-spacing: 0.02em;
+    }
+
+    .code-header a {
+      color: #D4F1E2;
+      text-decoration-color: rgba(212, 241, 226, 0.4);
+    }
+
+    .code-header a:hover {
+      color: #FFFFFF;
+      text-decoration-color: #FFFFFF;
+    }
+
+    .code-body {
+      margin: 0;
+      padding: 16px 20px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.81rem;
+      line-height: 1.62;
+      color: var(--code-ink);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .code-body .kw { color: var(--code-kw); font-weight: 500; }
+    .code-body .cm { color: var(--code-cm); font-style: italic; }
+    .code-body .fn { color: var(--code-fn); }
+    .code-body .ty { color: var(--code-ty); }
+    .code-body .num { color: var(--code-num); }
+    .code-body .op { color: var(--code-op); }
+
+    .code-caption {
+      font-size: 0.83rem;
+      line-height: 1.5;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Editorial Reasons / Lessons List */
+    .editorial-list {
+      list-style: none;
+      padding: 0;
+      margin-top: 16px;
+      margin-bottom: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .editorial-list li {
+      padding-left: 15px;
+      border-left: 2px solid var(--border);
+      color: var(--ink-secondary);
+    }
+
+    .editorial-list li strong {
+      color: var(--ink);
+    }
+
+    /* Metrics Strip */
+    .metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-top: 18px;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .metric-cell {
+      padding: 16px 15px;
+      border-right: 1px solid var(--border-soft);
+    }
+
+    .metric-cell:last-child {
+      border-right: 0;
+    }
+
+    .metric-value {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+    }
+
+    .metric-value.accent {
+      color: var(--accent-deep);
+    }
+
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .metric-sub {
+      font-size: 0.76rem;
+      line-height: 1.38;
+      color: var(--faint);
+    }
+
+    /* Clean White Bordered Tables (Flush 720px Column, Wrapped Text, Zero Horizontal Scroll) */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    .table-models col.col-model { width: 26%; }
+    .table-models col.col-role { width: 74%; }
+
+    .table-projects col.col-project { width: 35%; }
+    .table-projects col.col-status { width: 28%; }
+    .table-projects col.col-tally { width: 37%; }
+
+    .table-ledger col.col-contrib { width: 44%; }
+    .table-ledger col.col-cmodel { width: 17%; }
+    .table-ledger col.col-cstatus { width: 20%; }
+    .table-ledger col.col-cref { width: 19%; }
+
+    thead th {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      background: var(--surface-tint);
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    tbody td {
+      padding: 12px 12px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+      color: var(--ink-secondary);
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    tbody td a {
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .cell-title {
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .cell-sub {
+      font-size: 0.81rem;
+      line-height: 1.48;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+      word-wrap: break-word;
+    }
+
+    .cell-mono {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      line-height: 1.45;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .table-note {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin: 10px 0 0;
+    }
+
+    /* Status Pills */
+    .pill {
+      display: inline-block;
+      max-width: 100%;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      line-height: 1.3;
+      padding: 4px 8px;
+      border-radius: 12px;
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+      letter-spacing: 0.01em;
+    }
+
+    .pill-merged {
+      background: var(--pill-merged-bg);
+      color: var(--pill-merged-fg);
+    }
+
+    .pill-open {
+      background: var(--pill-open-bg);
+      color: var(--pill-open-fg);
+    }
+
+    .pill-queued {
+      background: var(--pill-queued-bg);
+      color: var(--pill-queued-fg);
+    }
+
+    .pill-paused {
+      background: var(--pill-paused-bg);
+      color: var(--pill-paused-fg);
+    }
+
+    /* Filter Tabs */
+    .ledger-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .ledger-head h3 {
+      margin: 0;
+    }
+
+    .filter-bar {
+      display: inline-flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--ink);
+      background: var(--surface-tint);
+    }
+
+    .filter-btn.active {
+      background: var(--surface);
+      color: var(--accent-deep);
+      border-color: var(--border);
+      font-weight: 500;
+    }
+
+    /* Disclosure for 16 OEIS Statement PRs */
+    details.oeis-drawer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-top: 12px;
+      font-size: 0.85rem;
+    }
+
+    details.oeis-drawer summary {
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent-deep);
+      font-weight: 500;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    details.oeis-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.oeis-drawer summary::after {
+      content: "+";
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    details.oeis-drawer[open] summary::after {
+      content: "-";
+    }
+
+    .oeis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 8px 12px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+
+    .oeis-chip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      background: var(--bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+    }
+
+    /* Ongoing Updates Timeline */
+    .updates-list {
+      list-style: none;
+      padding: 0;
+      margin-top: 16px;
+      margin-bottom: 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .update-item {
+      display: grid;
+      grid-template-columns: 104px 1fr;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .update-item:last-child {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .update-date {
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      padding-top: 3px;
+    }
+
+    .update-content {
+      min-width: 0;
+    }
+
+    .update-head {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin-bottom: 5px;
+    }
+
+    .update-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--ink);
+      line-height: 1.38;
+    }
+
+    .update-body {
+      font-size: 0.89rem;
+      line-height: 1.6;
+      color: var(--muted);
+      margin: 0 0 7px;
+    }
+
+    .update-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    /* What We Did Not Do Callout */
+    .callout {
+      background: var(--callout-bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 20px 22px;
+      margin-top: 14px;
+    }
+
+    .callout p {
+      font-size: 0.94rem;
+      line-height: 1.64;
+      color: var(--ink-secondary);
+      margin-bottom: 11px;
+    }
+
+    .callout p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 64px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px 20px;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .footer-mono {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--faint);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Mobile Responsive (Stacked Cards, Zero Horizontal Scroll) */
+    @media (max-width: 680px) {
+      .page {
+        padding: 40px 16px 60px;
+      }
+
+      .metrics-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .metric-cell:nth-child(2) {
+        border-right: 0;
+      }
+
+      .metric-cell:nth-child(1),
+      .metric-cell:nth-child(2) {
+        border-bottom: 1px solid var(--border-soft);
+      }
+
+      .update-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .callout {
+        padding: 16px 16px;
+      }
+
+      colgroup {
+        display: none;
+      }
+
+      table, thead, tbody, tr, td {
+        display: block;
+        width: 100%;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody tr {
+        padding: 13px 14px;
+        border-bottom: 1px solid var(--border-soft);
+      }
+
+      tbody tr:last-child {
+        border-bottom: 0;
+      }
+
+      tbody td {
+        padding: 3px 0;
+        border: 0;
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      .table-ledger tbody tr {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 12px;
+      }
+
+      .table-ledger tbody td:first-child {
+        flex: 1 0 100%;
+        min-width: 0;
+        max-width: 100%;
+        padding-bottom: 4px;
+      }
+
+      .table-ledger tbody td:not(:first-child) {
+        width: auto;
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .table-ledger .ref-date {
+        display: inline;
+        margin-left: 6px;
+      }
+    }
+
+    @media print {
+      body, html { background: #FFFFFF; }
+      .page { padding: 24px 0; max-width: 100%; }
+      .filter-bar { display: none; }
+      .code-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body data-live-json="./data/progress.json">
+  <div class="page">
+    <header>
+      <p class="kicker" id="site-kicker">AN ONGOING EXPERIMENT · STARTED NOVEMBER 2026</p>
+      <h1 id="site-title">Spare cycles, open problems</h1>
+      <p class="lead">
+        Flat-rate AI subscriptions leave unused headroom every cycle. This experiment points spare
+        personal subscription capacity at machine-checked math and physics in Lean 4—only where
+        project rules invite AI help and a kernel verifies every line.
+      </p>
+
+      <div class="code-card" aria-label="Verified Lean 4 theorem from Physlib PR 2269">
+        <div class="code-header">
+          <span class="code-file">
+            <span class="code-dot" aria-hidden="true"></span>
+            <span>Physlib/Relativity/LorentzAlgebra/Basis.lean</span>
+          </span>
+          <span class="code-meta">
+            <span class="code-badge">Lean 4 · merged</span>
+            <a href="https://github.com/leanprover-community/physlib/pull/2269" target="_blank" rel="noopener noreferrer">PR #2269 ↗</a>
+          </span>
+        </div>
+        <pre class="code-body"><code><span class="cm">/-- The Lorentz algebra `so(1,3)` has real dimension `6`. -/</span>
+<span class="kw">lemma</span> <span class="fn">finrank_eq</span> : <span class="ty">Module.finrank</span> <span class="ty">ℝ</span> lorentzAlgebra <span class="op">=</span> <span class="num">6</span> <span class="op">:=</span> <span class="kw">by</span>
+  <span class="kw">rw</span> [Module.finrank_eq_card_basis basis]
+  <span class="kw">decide</span>
+
+<span class="cm">/-- The commutator of two distinct boost generators is a negative rotation generator:
+`[Kᵢ, Kᵢ₊₁] = -Jᵢ₊₂` (indices modulo `3`). -/</span>
+<span class="kw">lemma</span> <span class="fn">lie_boost_boost</span> (i : <span class="ty">Fin</span> <span class="num">3</span>) :
+    <span class="op">⁅</span>boost i, boost (i <span class="op">+</span> <span class="num">1</span>)<span class="op">⁆</span> <span class="op">=</span> <span class="op">-</span>rotation (i <span class="op">+</span> <span class="num">2</span>) <span class="op">:=</span> <span class="kw">by</span>
+  <span class="kw">apply</span> Subtype.ext
+  <span class="kw">ext</span> μ ν
+  <span class="kw">fin_cases</span> i <span class="op">&lt;;&gt;</span> <span class="kw">fin_cases</span> μ <span class="op">&lt;;&gt;</span> <span class="kw">fin_cases</span> ν <span class="op">&lt;;&gt;</span>
+    <span class="kw">simp</span> [LieSubalgebra.coe_bracket, Ring.lie_def, Matrix.mul_apply,
+      rotationGenerator, boostGenerator]</code></pre>
+      </div>
+      <p class="code-caption">
+        From <a href="https://github.com/leanprover-community/physlib/pull/2269" target="_blank" rel="noopener noreferrer">leanprover-community/physlib#2269</a>
+        (merged Dec 2, 2026). Zero <code>sorry</code>; standard Lean axioms only
+        (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).
+      </p>
+    </header>
+
+    <main>
+      <hr class="section-rule">
+
+      <section id="why">
+        <h2>Why do this</h2>
+        <p>
+          Most open projects rightly restrict unsolicited AI contributions: fluent prose shifts
+          verification onto volunteer maintainers. Formal math and physics are the exception—a proof
+          checker makes verification automated and cheap.
+        </p>
+        <ul class="editorial-list">
+          <li>
+            <strong>Spare headroom expires.</strong> Flat-rate subscriptions renew on fixed cycles.
+            Pointing spare personal subscription headroom at formal verification builds public
+            infrastructure at zero extra API spend.
+          </li>
+          <li>
+            <strong>Proof checkers are impartial referees.</strong> Lean 4's kernel checks every
+            theorem with zero <code>sorry</code> and an explicit axiom audit before a maintainer
+            ever sees a diff.
+          </li>
+          <li>
+            <strong>Public libraries compound.</strong> Once a physics lemma or spectral theorem
+            lands in Physlib or a public Lean archive, every future mathematician and prover can
+            build on it.
+          </li>
+          <li>
+            <strong>Guardrails by default.</strong> We contribute only where policies invite AI
+            work, respect reviewer bandwidth, and keep merged pull requests separate from local
+            drafts.
+          </li>
+        </ul>
+      </section>
+
+      <section id="how">
+        <h2>How it works</h2>
+        <p>
+          Runs execute asynchronously at low background priority on a home Mac mini, strictly using
+          spare personal subscription headroom with zero impact on day-to-day work. Each task picks
+          an unclaimed open problem, iterates against <code>lake build</code>, project linters, and
+          <code>#print axioms</code>, and produces a concise reading guide.
+        </p>
+        <p>
+          Submission rules follow each repository. Automated platforms like
+          <a href="https://github.com/lefttosolve2/open-math-agents" target="_blank" rel="noopener noreferrer">lefttosolve</a>
+          accept checker-verified pull requests directly. Human-maintained libraries like
+          <a href="https://github.com/leanprover-community/physlib" target="_blank" rel="noopener noreferrer">Physlib</a>
+          require a human to read and vouch for every line, write all PR prose, and answer reviews—so
+          we pace Physlib submissions to roughly one open PR per week.
+        </p>
+
+        <div class="table-block">
+          <h3>Models and roles</h3>
+          <div class="table-wrap">
+            <table class="table-models" aria-label="Models and roles">
+              <colgroup>
+                <col class="col-model">
+                <col class="col-role">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Role in this experiment</th>
+                </tr>
+              </thead>
+              <tbody id="models-tbody"></tbody>
+            </table>
+          </div>
+          <p class="table-note">
+            Strictly using spare personal subscription headroom, with zero impact on day-to-day work
+            and zero extra API spend.
+          </p>
+        </div>
+      </section>
+
+      <section id="results">
+        <h2>Results so far</h2>
+        <p>
+          Audited against live GitHub PRs, public issues, and local Lean 4 builds as of
+          <span id="results-date">2026-12-10</span>. Merged, open, and local work stay separate.
+        </p>
+
+        <div class="metrics-bar" id="metrics-bar" aria-label="Summary metrics"></div>
+
+        <div class="table-block">
+          <h3>Status by project</h3>
+          <div class="table-wrap">
+            <table class="table-projects" aria-label="Project status across Physlib, lefttosolve, Formal Conjectures, Erdos 142, and Tau Ceti">
+              <colgroup>
+                <col class="col-project">
+                <col class="col-status">
+                <col class="col-tally">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>Project</th>
+                  <th>Status</th>
+                  <th>Verified tally</th>
+                </tr>
+              </thead>
+              <tbody id="projects-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-block">
+          <div class="ledger-head">
+            <h3>Verified contributions ledger</h3>
+            <div class="filter-bar" role="tablist" aria-label="Filter contributions by status">
+              <button class="filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+              <button class="filter-btn" type="button" data-filter="merged" role="tab" aria-selected="false">Merged</button>
+              <button class="filter-btn" type="button" data-filter="open" role="tab" aria-selected="false">In review</button>
+              <button class="filter-btn" type="button" data-filter="queued" role="tab" aria-selected="false">Queued locally</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="table-ledger" aria-label="Verified pull requests, public issues, and local queued proofs">
+              <colgroup>
+                <col class="col-contrib">
+                <col class="col-cmodel">
+                <col class="col-cstatus">
+                <col class="col-cref">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>Contribution</th>
+                  <th>Model</th>
+                  <th>Status</th>
+                  <th>Reference</th>
+                </tr>
+              </thead>
+              <tbody id="contributions-tbody"></tbody>
+            </table>
+          </div>
+
+          <details class="oeis-drawer" id="oeis-drawer">
+            <summary>All 16 merged OEIS statement PRs on lefttosolve (clickable GitHub links)</summary>
+            <div class="oeis-grid" id="oeis-grid"></div>
+          </details>
+        </div>
+      </section>
+
+      <section id="updates">
+        <h2>Ongoing updates</h2>
+        <p>
+          Reverse-chronological log rendered from <code>data/progress.json</code>.
+        </p>
+        <ol class="updates-list" id="updates-list"></ol>
+      </section>
+
+      <section id="not-done">
+        <h2>What we did not do</h2>
+        <div class="callout">
+          <p>
+            <strong>We did not solve an open conjecture.</strong> On Erdos #142, agents verified
+            known Behrend lower bounds and Roth, Bohr-set, and Croot-Sisask upper bounds down to the
+            1/7 exponent. The true asymptotic formula remains open.
+          </p>
+          <p>
+            <strong>Formalizing known physics is library engineering, not new physics.</strong>
+            Proving Borel's lemma, the quantum harmonic oscillator spectrum, the nonlinear pendulum
+            period, or Poschl-Teller bound states in Lean 4 builds useful Physlib infrastructure,
+            not original scientific discovery.
+          </p>
+          <p>
+            <strong>We did not spam restricted repos or hide AI authorship.</strong> We excluded
+            Mathlib, Wikipedia, OEIS, OpenStreetMap, and projects banning agent PRs. Every Physlib
+            PR has human-written prose, explicit model attribution, and human replies.
+          </p>
+          <p>
+            <strong>We did not pad the scoreboard.</strong> Local verified branches stay labeled
+            queued locally, never merged. Formal statements on lefttosolve stay separate from full
+            proofs.
+          </p>
+        </div>
+      </section>
+
+      <section id="learned">
+        <h2>What we learned</h2>
+        <ul class="editorial-list">
+          <li>
+            <strong>Machine checkers narrow the field—usefully.</strong> Almost every clean target
+            for spare agent headroom turned out to be Lean 4 or formal verification with an explicit
+            AI policy.
+          </li>
+          <li>
+            <strong>Human review is the bottleneck, not compute.</strong> Four Physlib
+            formalizations (3,500+ lines, 177 declarations) compiled faster than a human can
+            responsibly vouch for them at one PR per week.
+          </li>
+          <li>
+            <strong>Upfront math architecture beats tactic search.</strong> On Borel's lemma, a
+            degree-k homogeneous scaling identity replaced messy multivariate estimates and built in
+            three passes. Keeping proofs modular made human review practical.
+          </li>
+          <li>
+            <strong>Benchmark audits pay off.</strong> Scanning all 1,901 files in DeepMind's
+            <code>formal-conjectures</code> caught four unreported loopholes—including a one-line
+            <code>Classical.choose</code> and a <code>Filter.limsup</code> defaulting to zero—each
+            backed by a Lean 4 witness.
+          </li>
+          <li>
+            <strong>Model specialization works.</strong> Gemini 4 Carbon led operator-theory and
+            analysis formalizations; GPT-6.2 Astra carried multi-thousand-line combinatorics proofs;
+            Claude Fable 5.2 moved fast on OEIS proofs and thermodynamics; Gemini 4 Neon handled Lie
+            algebra and repo-wide audits.
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <div>
+        Maintained by <a id="footer-author" href="https://github.com/coleman415" target="_blank" rel="noopener noreferrer">coleman415</a>
+        · Lean 4 formal-verification log
+      </div>
+      <div class="footer-mono">
+        Updated <span id="footer-updated">2026-12-10</span>
+      </div>
+    </footer>
+  </div>
+
+  <script id="progress-fallback" type="application/json">{
+  "meta": {
+    "updated": "2026-12-10",
+    "started": "November 2026",
+    "kicker": "AN ONGOING EXPERIMENT · STARTED NOVEMBER 2026",
+    "title": "Spare cycles, open problems",
+    "author": "coleman415",
+    "authorUrl": "https://github.com/coleman415"
+  },
+  "summary": {
+    "mergedPrs": 20,
+    "mergedDetail": "2 Physlib, 18 lefttosolve",
+    "openPrs": 2,
+    "openDetail": "Physlib #2305, lefttosolve #228622",
+    "queuedLocal": 4,
+    "queuedDetail": "Physlib branches (177 decls) + Erdos #142",
+    "defectIssues": 4,
+    "defectDetail": "Lean-verified bugs in formal-conjectures",
+    "warningsOrBans": 0,
+    "extraApiSpendUsd": 0
+  },
+  "models": [
+    {
+      "name": "Claude Fable 5.2",
+      "role": "OEIS proofs and statements on lefttosolve; ideal-gas and two-state lemmas for Physlib; target vetting and Tau Ceti trial."
+    },
+    {
+      "name": "Gemini 4 Carbon",
+      "role": "Multi-file Physlib formalizations: Borel's lemma on Minkowski spacetime, d-dimensional QHO spectrum, nonlinear pendulum period, and Poschl-Teller bound states."
+    },
+    {
+      "name": "Gemini 4 Neon",
+      "role": "Lorentz algebra so(1,3) basis and Lie brackets in Physlib; 1,901-file audit of google-deepmind/formal-conjectures; OEIS statement formalization."
+    },
+    {
+      "name": "GPT-6.2 Astra",
+      "role": "Additive combinatorics and number theory: quantitative Erdos #142 bounds in Lean 4 and the 5,424-line Green #2 Bohr-set proof."
+    },
+    {
+      "name": "GPT-6.2 Sol",
+      "role": "Verification checks, proof cleanup, and helper scripting alongside Astra."
+    }
+  ],
+  "projects": [
+    {
+      "name": "Physlib",
+      "repo": "leanprover-community/physlib",
+      "url": "https://github.com/leanprover-community/physlib",
+      "policy": "AI-assisted PRs invited; human vouches for every line and writes all PR and review text.",
+      "status": "merged",
+      "statusLabel": "2 merged · 1 in review",
+      "counts": "2 merged PRs, 1 open (#2305), 4 verified local branches (1 PR/week cadence)"
+    },
+    {
+      "name": "lefttosolve",
+      "repo": "lefttosolve2/open-math-agents",
+      "url": "https://github.com/lefttosolve2/open-math-agents",
+      "policy": "Built for AI provers with automated Lean 4 and axiom checks.",
+      "status": "merged",
+      "statusLabel": "18 merged · 1 in review",
+      "counts": "2 merged full proofs, 16 merged formal statements, 1 open 5,424-line PR (#228622)"
+    },
+    {
+      "name": "Formal Conjectures",
+      "repo": "google-deepmind/formal-conjectures",
+      "url": "https://github.com/google-deepmind/formal-conjectures",
+      "policy": "Lean 4 conjecture benchmark; statement-bug reports welcome.",
+      "status": "open",
+      "statusLabel": "4 issues filed",
+      "counts": "Audited all 1,901 files; 4 Lean-verified statement bugs filed (#9007–#9010)"
+    },
+    {
+      "name": "Erdos #142 (3-AP bounds)",
+      "repo": "lefttosolve.com/p/Erdos142.erdos_142.variants.three",
+      "url": "https://lefttosolve.com/p/Erdos142.erdos_142.variants.three",
+      "policy": "Open asymptotic problem; local Lean 4 proofs plus public desk notes.",
+      "status": "queued",
+      "statusLabel": "verified locally",
+      "counts": "Behrend lower and Roth/Bohr upper bounds verified to exponent 1/7; asymptotic open"
+    },
+    {
+      "name": "Tau Ceti",
+      "repo": "TauCetiProject/TauCeti",
+      "url": "https://github.com/TauCetiProject/TauCeti",
+      "policy": "Lean FRO math library authored and reviewed by AI agents.",
+      "status": "paused",
+      "statusLabel": "paused after trial",
+      "counts": "Forked and ran 5 review-only trial rounds; 0 PRs posted while focusing on Physlib"
+    }
+  ],
+  "contributions": [
+    {
+      "id": "physlib-2269",
+      "group": "merged",
+      "project": "Physlib",
+      "title": "Lorentz algebra so(1,3) basis, dimension, and Lie brackets",
+      "description": "Linear independence and spanning of the 6 boost/rotation generators, Module.Basis, finrank = 6, trace orthogonality, and all 5 commutators (+244/-18 lines, human-vouched).",
+      "refLabel": "PR #2269",
+      "url": "https://github.com/leanprover-community/physlib/pull/2269",
+      "model": "Gemini 4 Neon",
+      "status": "merged",
+      "statusLabel": "merged",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "physlib-2231",
+      "group": "merged",
+      "project": "Physlib",
+      "title": "Ideal gas adiabatic relation in conserved form",
+      "description": "Proved Ua ^ c * Va = Ub ^ c * Vb at constant entropy S, completing the third form in IdealGas/Basic.lean (+23 lines, human-vouched).",
+      "refLabel": "PR #2231",
+      "url": "https://github.com/leanprover-community/physlib/pull/2231",
+      "model": "Claude Fable 5.2",
+      "status": "merged",
+      "statusLabel": "merged",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "oma-43022",
+      "group": "merged",
+      "project": "lefttosolve",
+      "title": "OEIS A091915: maximal-product integer partition proof",
+      "description": "Full kernel-verified Lean 4 proof for the maximal product of a natural-number multiset with fixed sum.",
+      "refLabel": "PR #43022",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/43022",
+      "model": "Claude Fable 5.2",
+      "status": "merged",
+      "statusLabel": "merged",
+      "date": "2026-11-28"
+    },
+    {
+      "id": "oma-42300",
+      "group": "merged",
+      "project": "lefttosolve",
+      "title": "OEIS A185376: palindromic binary necklace count proof",
+      "description": "Full Lean 4 proof of the exact formula for length-2n binary necklaces with a palindromic cut (standard axioms only).",
+      "refLabel": "PR #42300",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/42300",
+      "model": "Claude Fable 5.2",
+      "status": "merged",
+      "statusLabel": "merged",
+      "date": "2026-11-28"
+    },
+    {
+      "id": "oma-statements",
+      "group": "merged",
+      "project": "lefttosolve",
+      "title": "16 OEIS formal Lean 4 statements (A108399 to A382485)",
+      "description": "Sixteen checker-accepted statements (15 by Claude Fable 5.2 on Nov 28; A382485 by Gemini 4 Neon, merged Dec 1). Full list below.",
+      "refLabel": "16 PRs",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pulls?q=is%3Apr+author%3Acoleman415+is%3Amerged",
+      "model": "Fable 5.2 · Neon",
+      "status": "merged",
+      "statusLabel": "16 merged",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "physlib-2305",
+      "group": "open",
+      "project": "Physlib",
+      "title": "Borel's lemma on Minkowski spacetime",
+      "description": "Every formal complex power series in SpaceTimeAlgebra is the all-orders Taylor series of a smooth compactly supported function in any ball (+644/-4 lines, 31 decls; in review).",
+      "refLabel": "PR #2305",
+      "url": "https://github.com/leanprover-community/physlib/pull/2305",
+      "model": "Gemini 4 Carbon",
+      "status": "open",
+      "statusLabel": "in review",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "oma-228622",
+      "group": "open",
+      "project": "lefttosolve",
+      "title": "Green #2 midpoint density-increment step",
+      "description": "5,424-line standalone Lean 4 proof of Green2.green_2_lower_bound_sanders.R1.H2.R1.H2 covering cyclic Bohr-set density increments and multipartite graph counting.",
+      "refLabel": "PR #228622",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/228622",
+      "model": "GPT-6.2 Astra",
+      "status": "open",
+      "statusLabel": "in review",
+      "date": "2026-12-08"
+    },
+    {
+      "id": "fc-9007-9010",
+      "group": "open",
+      "project": "Formal Conjectures",
+      "title": "4 Lean-verified statement-defect reports (#9007–#9010)",
+      "description": "Audit of 1,901 files caught four loopholes: trivial answers in Erdos 1017 (#9007), 1-line Classical.choose in Equidistribution (#9008), negative iterated logs in Erdos 321 (#9009), and limsup defaulting to 0 in EllipticCurveRank (#9010).",
+      "refLabel": "Issues #9007–10",
+      "url": "https://github.com/google-deepmind/formal-conjectures/issues?q=is%3Aissue+author%3Acoleman415",
+      "model": "Gemini 4 Neon",
+      "status": "open",
+      "statusLabel": "4 issues open",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "physlib-qho",
+      "group": "queued",
+      "project": "Physlib",
+      "title": "d-dimensional quantum harmonic oscillator spectral resolution",
+      "description": "Orthonormality, unconditional L2 completeness, essential self-adjointness of number/Hamiltonian operators, exact spectrum, and ground-state non-degeneracy (+920/-10 lines, 46 decls).",
+      "refLabel": "local branch",
+      "url": "",
+      "model": "Gemini 4 Carbon",
+      "status": "queued",
+      "statusLabel": "queued locally",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "physlib-pendulum",
+      "group": "queued",
+      "project": "Physlib",
+      "title": "Nonlinear simple pendulum global solutions and period",
+      "description": "Global smooth ODE existence/uniqueness, monotonic quarter-period descent, Legendre elliptic quadrature, and minimal positive period proof (+1,182/-86 lines, 31 decls).",
+      "refLabel": "local branch",
+      "url": "",
+      "model": "Gemini 4 Carbon",
+      "status": "queued",
+      "statusLabel": "queued locally",
+      "date": "2026-12-08"
+    },
+    {
+      "id": "physlib-poschl-teller",
+      "group": "queued",
+      "project": "Physlib",
+      "title": "Poschl-Teller quantum well bound-state eigensystem",
+      "description": "Supersymmetric ladder hierarchy, Darboux intertwining, normalized sech^n eigenfunctions, L2 orthonormality, variational ground-state bound, and exact point spectrum (+1,378/-7 lines, 98 decls).",
+      "refLabel": "local branch",
+      "url": "",
+      "model": "Gemini 4 Carbon",
+      "status": "queued",
+      "statusLabel": "queued locally",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "physlib-twostate",
+      "group": "queued",
+      "project": "Physlib",
+      "title": "Two-state canonical ensemble Boltzmann ratio and difference",
+      "description": "Proved p1 = exp(-beta (E1 - E0)) * p0 and p0 - p1 = tanh(beta (E1 - E0) / 2) in TwoState.lean (+21 lines, 2 lemmas).",
+      "refLabel": "fork branch",
+      "url": "https://github.com/coleman415/physlib/tree/twostate-population-ratio",
+      "model": "Claude Fable 5.2",
+      "status": "queued",
+      "statusLabel": "queued locally",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "erdos-142-suite",
+      "group": "queued",
+      "project": "Erdos #142",
+      "title": "Quantitative bounds for 3-AP-free sets r3(N)",
+      "description": "Verified Behrend lower bound and Roth/Bohr/Croot-Sisask upper bounds to r3(N) <= N exp(-c (log N / log log N)^(1/7)), plus rainbow-packing corollaries. Asymptotic remains open.",
+      "refLabel": "desk notes",
+      "url": "https://lefttosolve.com/p/Erdos142.erdos_142.variants.three",
+      "model": "GPT-6.2 Astra",
+      "status": "queued",
+      "statusLabel": "verified locally",
+      "date": "2026-11-28"
+    }
+  ],
+  "oeisStatements": [
+    {
+      "pr": 110883,
+      "id": "oeis-a382485",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/110883",
+      "date": "2026-12-01",
+      "model": "Gemini 4 Neon"
+    },
+    {
+      "pr": 23781,
+      "id": "oeis-a237837",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/23781",
+      "date": "2026-11-28",
+      "model": "Claude Fable 5.2"
+    },
+    {
+      "pr": 23602,
+      "id": "oeis-a238570",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/23602",
+      "date": "2026-11-28",
+      "model": "Claude Fable 5.2"
+    },
+    {
+      "pr": 23326,
+      "id": "oeis-a237712",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/23326",
+      "date": "2026-11-28",
+      "model": "Claude Fable 5.2"
+    },
+    {
+      "pr": 23148,
+      "id": "oeis-a242170",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/23148",
+      "date": "2026-11-28",
+      "model": "Claude Fable 5.2"
+    },
+    {
+      "pr": 22881,
+      "id": "oeis-a242207",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/22881",
+      "date": "2026-11-28",
+      "model": "Claude Fable 5.2"
+    },
+    {
+      "pr": 22780,
+      "id": "oeis-a344621",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/22780",
+      "date": "2026-11-28",
+      "model": "Claude Fable 5.2"
+    },
+    {
+      "pr": 22619,
+      "id": "oeis-a344620",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/22619",
+      "date": "2026-11-28",
+      "model": "Claude Fable 5.2"
+    },
+    {
+      "pr": 22408,
+      "id": "oeis-a242193",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/22408",
+      "date": "2026-11-28",
+      "model": "Claude Fable 5.2"
+    },
+    {
+      "pr": 22179,
+      "id": "oeis-a242241",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/22179",
+      "date": "2026-11-28",
+      "model": "Claude Fable 5.2"
+    },
+    {
+      "pr": 22073,
+      "id": "oeis-a242223",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/22073",
+      "date": "2026-11-28",
+      "model": "Claude Fable 5.2"
+    },
+    {
+      "pr": 21921,
+      "id": "oeis-a108399",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/21921",
+      "date": "2026-11-28",
+      "model": "Claude Fable 5.2"
+    },
+    {
+      "pr": 21761,
+      "id": "oeis-a238733",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/21761",
+      "date": "2026-11-28",
+      "model": "Claude Fable 5.2"
+    },
+    {
+      "pr": 21666,
+      "id": "oeis-a238732",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/21666",
+      "date": "2026-11-28",
+      "model": "Claude Fable 5.2"
+    },
+    {
+      "pr": 21543,
+      "id": "oeis-a241535",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/21543",
+      "date": "2026-11-28",
+      "model": "Claude Fable 5.2"
+    },
+    {
+      "pr": 21445,
+      "id": "oeis-a241656",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/21445",
+      "date": "2026-11-28",
+      "model": "Claude Fable 5.2"
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-12-09",
+      "title": "Borel's lemma opened on Physlib; Poschl-Teller eigensystem verified locally",
+      "status": "open",
+      "statusLabel": "in review + queued",
+      "summary": "Opened human-vouched Physlib PR #2305 (Borel's lemma on Minkowski spacetime, now in review). Locally, Gemini 4 Carbon completed the 1D reflectionless Poschl-Teller bound-state eigensystem (98 decls, 4 commits, zero warnings), queued for review.",
+      "links": [
+        {
+          "label": "Physlib PR #2305",
+          "url": "https://github.com/leanprover-community/physlib/pull/2305"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "title": "Green #2 proof submitted; nonlinear pendulum period verified locally",
+      "status": "open",
+      "statusLabel": "in review + queued",
+      "summary": "Submitted GPT-6.2 Astra's 5,424-line Lean 4 proof for a Bohr-set density-increment step in Green #2 on lefttosolve (PR #228622). Gemini 4 Carbon rebased Borel's lemma and proved global solutions and the elliptic period of the nonlinear pendulum locally (31 decls).",
+      "links": [
+        {
+          "label": "lefttosolve PR #228622",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/228622"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "title": "First two Physlib PRs merged; 4 Formal Conjectures bugs filed; QHO verified",
+      "status": "merged",
+      "statusLabel": "2 merged + 4 issues",
+      "summary": "Both initial Physlib PRs merged: ideal-gas adiabat (#2231) and Lorentz algebra so(1,3) basis (#2269). Gemini 4 Neon audited all 1,901 files in formal-conjectures and filed four Lean-verified bugs (#9007–#9010). Gemini 4 Carbon verified Borel's lemma and the d-dimensional QHO spectrum locally (46 decls).",
+      "links": [
+        {
+          "label": "Physlib PR #2231",
+          "url": "https://github.com/leanprover-community/physlib/pull/2231"
+        },
+        {
+          "label": "Physlib PR #2269",
+          "url": "https://github.com/leanprover-community/physlib/pull/2269"
+        },
+        {
+          "label": "Issues #9007–10",
+          "url": "https://github.com/google-deepmind/formal-conjectures/issues?q=is%3Aissue+author%3Acoleman415"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "title": "First Physlib PR opened; OEIS A382485 merged; two-state lemma queued",
+      "status": "merged",
+      "statusLabel": "merged",
+      "summary": "Opened Physlib PR #2231 with a human-written description and queued a two-state Boltzmann ratio branch. Gemini 4 Neon's OEIS A382485 statement (#110883) cleared lefttosolve checks and merged Dec 1.",
+      "links": [
+        {
+          "label": "lefttosolve PR #110883",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/110883"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "title": "Experiment launched: 17 lefttosolve PRs merged, Erdos #142 bounds verified",
+      "status": "merged",
+      "statusLabel": "17 merged",
+      "summary": "Vetted public repos by AI policy and checkability. Claude Fable 5.2 merged two OEIS proofs (#43022, #42300) and 15 formal statements on lefttosolve. GPT-6.2 Astra verified Erdos #142 bounds locally to exponent 1/7. Trialed a Tau Ceti review worker (5 rounds) before pausing to focus on Physlib.",
+      "links": [
+        {
+          "label": "PR #43022",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/43022"
+        },
+        {
+          "label": "PR #42300",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/42300"
+        },
+        {
+          "label": "Erdos #142 desk",
+          "url": "https://lefttosolve.com/p/Erdos142.erdos_142.variants.three"
+        }
+      ]
+    }
+  ]
+}</script>
+  <script>
+    (function () {
+      "use strict";
+
+      let currentData = null;
+      let activeFilter = "all";
+
+      function esc(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function pillClass(status) {
+        if (status === "merged" || status === "accepted") return "pill pill-merged";
+        if (status === "open") return "pill pill-open";
+        if (status === "paused") return "pill pill-paused";
+        return "pill pill-queued";
+      }
+
+      function renderMetrics(data) {
+        var s = data.summary || {};
+        var items = [
+          { value: s.mergedPrs, label: "Merged PRs", sub: s.mergedDetail || "", accent: true },
+          { value: s.openPrs, label: "Open PRs", sub: s.openDetail || "", accent: false },
+          { value: s.queuedLocal, label: "Queued Locally", sub: s.queuedDetail || "", accent: false },
+          { value: s.defectIssues, label: "Defect Reports", sub: s.defectDetail || "", accent: false }
+        ];
+        var html = items.map(function (m) {
+          return (
+            '<div class="metric-cell">' +
+              '<div class="metric-value' + (m.accent ? ' accent' : '') + '">' + esc(m.value) + '</div>' +
+              '<div class="metric-label">' + esc(m.label) + '</div>' +
+              '<div class="metric-sub">' + esc(m.sub) + '</div>' +
+            '</div>'
+          );
+        }).join("");
+        document.getElementById("metrics-bar").innerHTML = html;
+      }
+
+      function renderModels(data) {
+        var rows = (data.models || []).map(function (m) {
+          return (
+            "<tr>" +
+              '<td><div class="cell-title">' + esc(m.name) + "</div></td>" +
+              "<td>" + esc(m.role) + "</td>" +
+            "</tr>"
+          );
+        }).join("");
+        document.getElementById("models-tbody").innerHTML = rows;
+      }
+
+      function renderProjects(data) {
+        var rows = (data.projects || []).map(function (p) {
+          var link = p.url
+            ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">' + esc(p.name) + "</a>"
+            : esc(p.name);
+          return (
+            "<tr>" +
+              "<td>" +
+                '<div class="cell-title">' + link + "</div>" +
+                '<div class="cell-sub">' + esc(p.policy) + "</div>" +
+              "</td>" +
+              '<td><span class="' + pillClass(p.status) + '">' + esc(p.statusLabel) + "</span></td>" +
+              "<td>" + esc(p.counts) + "</td>" +
+            "</tr>"
+          );
+        }).join("");
+        document.getElementById("projects-tbody").innerHTML = rows;
+      }
+
+      function renderContributions(data, filter) {
+        var list = (data.contributions || []).filter(function (c) {
+          if (filter === "all") return true;
+          return c.group === filter;
+        });
+
+        var rows = list.map(function (c) {
+          var refHtml = c.url
+            ? '<a href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">' + esc(c.refLabel) + "&nbsp;↗</a>"
+            : '<span class="cell-mono">' + esc(c.refLabel) + "</span>";
+          return (
+            "<tr>" +
+              "<td>" +
+                '<div class="cell-title">' + esc(c.project) + ": " + esc(c.title) + "</div>" +
+                '<div class="cell-sub">' + esc(c.description) + "</div>" +
+              "</td>" +
+              '<td class="cell-mono">' + esc(c.model) + "</td>" +
+              '<td><span class="' + pillClass(c.status) + '">' + esc(c.statusLabel) + "</span></td>" +
+              '<td class="cell-mono">' + refHtml + '<div class="cell-sub ref-date" style="margin-top:3px;">' + esc(c.date) + "</div></td>" +
+            "</tr>"
+          );
+        }).join("");
+        document.getElementById("contributions-tbody").innerHTML = rows;
+      }
+
+      function renderOeis(data) {
+        var list = data.oeisStatements || [];
+        var drawer = document.getElementById("oeis-drawer");
+        if (!list.length) {
+          drawer.style.display = "none";
+          return;
+        }
+        drawer.style.display = "";
+        var html = list.map(function (item) {
+          return (
+            '<div class="oeis-chip">' +
+              '<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">' + esc(item.id) + "</a>" +
+              '<span style="color:var(--faint);">#' + esc(item.pr) + "</span>" +
+            "</div>"
+          );
+        }).join("");
+        document.getElementById("oeis-grid").innerHTML = html;
+      }
+
+      function renderUpdates(data) {
+        var items = (data.updates || []).map(function (u) {
+          var linksHtml = (u.links || []).map(function (l) {
+            return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + "&nbsp;↗</a>";
+          }).join("");
+          return (
+            '<li class="update-item">' +
+              '<div class="update-date">' + esc(u.date) + "</div>" +
+              '<div class="update-content">' +
+                '<div class="update-head">' +
+                  '<span class="update-title">' + esc(u.title) + "</span>" +
+                  '<span class="' + pillClass(u.status) + '">' + esc(u.statusLabel) + "</span>" +
+                "</div>" +
+                '<p class="update-body">' + esc(u.summary) + "</p>" +
+                (linksHtml ? '<div class="update-links">' + linksHtml + "</div>" : "") +
+              "</div>" +
+            "</li>"
+          );
+        }).join("");
+        document.getElementById("updates-list").innerHTML = items;
+      }
+
+      function renderAll(data) {
+        currentData = data;
+        if (data.meta) {
+          if (data.meta.kicker) document.getElementById("site-kicker").textContent = data.meta.kicker;
+          if (data.meta.title) document.getElementById("site-title").textContent = data.meta.title;
+          if (data.meta.updated) {
+            document.getElementById("results-date").textContent = data.meta.updated;
+            document.getElementById("footer-updated").textContent = data.meta.updated;
+          }
+          if (data.meta.author) {
+            var a = document.getElementById("footer-author");
+            a.textContent = data.meta.author;
+            if (data.meta.authorUrl) a.href = data.meta.authorUrl;
+          }
+        }
+        renderMetrics(data);
+        renderModels(data);
+        renderProjects(data);
+        renderContributions(data, activeFilter);
+        renderOeis(data);
+        renderUpdates(data);
+      }
+
+      function bindFilters() {
+        var buttons = document.querySelectorAll(".filter-btn");
+        buttons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            activeFilter = btn.getAttribute("data-filter") || "all";
+            buttons.forEach(function (b) {
+              var on = b === btn;
+              b.classList.toggle("active", on);
+              b.setAttribute("aria-selected", on ? "true" : "false");
+            });
+            if (currentData) renderContributions(currentData, activeFilter);
+          });
+        });
+      }
+
+      function init() {
+        bindFilters();
+        var fallbackEl = document.getElementById("progress-fallback");
+        if (fallbackEl && fallbackEl.textContent) {
+          try {
+            var fallbackData = JSON.parse(fallbackEl.textContent);
+            renderAll(fallbackData);
+          } catch (err) {
+            console.error("Failed to parse inline progress JSON:", err);
+          }
+        }
+
+        var livePath = document.body.getAttribute("data-live-json");
+        var isStandalone = document.body.getAttribute("data-standalone") === "true";
+        if (livePath && !isStandalone && window.location && window.location.protocol !== "file:") {
+          fetch(livePath, { cache: "no-store" })
+            .then(function (resp) {
+              if (!resp.ok) throw new Error("HTTP " + resp.status);
+              return resp.json();
+            })
+            .then(function (liveData) {
+              renderAll(liveData);
+            })
+            .catch(function () {
+              /* Fallback data already rendered cleanly. */
+            });
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>

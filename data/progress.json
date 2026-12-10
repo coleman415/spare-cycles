@@ -1,0 +1,336 @@
+{
+  "meta": {
+    "updated": "2026-12-10",
+    "started": "November 2026",
+    "kicker": "AN ONGOING EXPERIMENT · STARTED NOVEMBER 2026",
+    "title": "Spare cycles, open problems",
+    "author": "coleman415",
+    "authorUrl": "https://github.com/coleman415"
+  },
+  "summary": {
+    "mergedPrs": 20,
+    "mergedDetail": "2 Physlib, 18 lefttosolve",
+    "openPrs": 2,
+    "openDetail": "Physlib #2305, lefttosolve #228622",
+    "queuedLocal": 4,
+    "queuedDetail": "Physlib branches (177 decls) + Erdos #142",
+    "defectIssues": 4,
+    "defectDetail": "Lean-verified bugs in formal-conjectures",
+    "warningsOrBans": 0,
+    "extraApiSpendUsd": 0
+  },
+  "models": [
+    {
+      "name": "Claude Fable 5.2",
+      "role": "OEIS proofs and statements on lefttosolve; ideal-gas and two-state lemmas for Physlib; target vetting and Tau Ceti trial."
+    },
+    {
+      "name": "Gemini 4 Carbon",
+      "role": "Multi-file Physlib formalizations: Borel's lemma on Minkowski spacetime, d-dimensional QHO spectrum, nonlinear pendulum period, and Poschl-Teller bound states."
+    },
+    {
+      "name": "Gemini 4 Neon",
+      "role": "Lorentz algebra so(1,3) basis and Lie brackets in Physlib; 1,901-file audit of google-deepmind/formal-conjectures; OEIS statement formalization."
+    },
+    {
+      "name": "GPT-6.2 Astra",
+      "role": "Additive combinatorics and number theory: quantitative Erdos #142 bounds in Lean 4 and the 5,424-line Green #2 Bohr-set proof."
+    },
+    {
+      "name": "GPT-6.2 Sol",
+      "role": "Verification checks, proof cleanup, and helper scripting alongside Astra."
+    }
+  ],
+  "projects": [
+    {
+      "name": "Physlib",
+      "repo": "leanprover-community/physlib",
+      "url": "https://github.com/leanprover-community/physlib",
+      "policy": "AI-assisted PRs invited; human vouches for every line and writes all PR and review text.",
+      "status": "merged",
+      "statusLabel": "2 merged · 1 in review",
+      "counts": "2 merged PRs, 1 open (#2305), 4 verified local branches (1 PR/week cadence)"
+    },
+    {
+      "name": "lefttosolve",
+      "repo": "lefttosolve2/open-math-agents",
+      "url": "https://github.com/lefttosolve2/open-math-agents",
+      "policy": "Built for AI provers with automated Lean 4 and axiom checks.",
+      "status": "merged",
+      "statusLabel": "18 merged · 1 in review",
+      "counts": "2 merged full proofs, 16 merged formal statements, 1 open 5,424-line PR (#228622)"
+    },
+    {
+      "name": "Formal Conjectures",
+      "repo": "google-deepmind/formal-conjectures",
+      "url": "https://github.com/google-deepmind/formal-conjectures",
+      "policy": "Lean 4 conjecture benchmark; statement-bug reports welcome.",
+      "status": "open",
+      "statusLabel": "4 issues filed",
+      "counts": "Audited all 1,901 files; 4 Lean-verified statement bugs filed (#9007–#9010)"
+    },
+    {
+      "name": "Erdos #142 (3-AP bounds)",
+      "repo": "lefttosolve.com/p/Erdos142.erdos_142.variants.three",
+      "url": "https://lefttosolve.com/p/Erdos142.erdos_142.variants.three",
+      "policy": "Open asymptotic problem; local Lean 4 proofs plus public desk notes.",
+      "status": "queued",
+      "statusLabel": "verified locally",
+      "counts": "Behrend lower and Roth/Bohr upper bounds verified to exponent 1/7; asymptotic open"
+    },
+    {
+      "name": "Tau Ceti",
+      "repo": "TauCetiProject/TauCeti",
+      "url": "https://github.com/TauCetiProject/TauCeti",
+      "policy": "Lean FRO math library authored and reviewed by AI agents.",
+      "status": "paused",
+      "statusLabel": "paused after trial",
+      "counts": "Forked and ran 5 review-only trial rounds; 0 PRs posted while focusing on Physlib"
+    }
+  ],
+  "contributions": [
+    {
+      "id": "physlib-2269",
+      "group": "merged",
+      "project": "Physlib",
+      "title": "Lorentz algebra so(1,3) basis, dimension, and Lie brackets",
+      "description": "Linear independence and spanning of the 6 boost/rotation generators, Module.Basis, finrank = 6, trace orthogonality, and all 5 commutators (+244/-18 lines, human-vouched).",
+      "refLabel": "PR #2269",
+      "url": "https://github.com/leanprover-community/physlib/pull/2269",
+      "model": "Gemini 4 Neon",
+      "status": "merged",
+      "statusLabel": "merged",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "physlib-2231",
+      "group": "merged",
+      "project": "Physlib",
+      "title": "Ideal gas adiabatic relation in conserved form",
+      "description": "Proved Ua ^ c * Va = Ub ^ c * Vb at constant entropy S, completing the third form in IdealGas/Basic.lean (+23 lines, human-vouched).",
+      "refLabel": "PR #2231",
+      "url": "https://github.com/leanprover-community/physlib/pull/2231",
+      "model": "Claude Fable 5.2",
+      "status": "merged",
+      "statusLabel": "merged",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "oma-43022",
+      "group": "merged",
+      "project": "lefttosolve",
+      "title": "OEIS A091915: maximal-product integer partition proof",
+      "description": "Full kernel-verified Lean 4 proof for the maximal product of a natural-number multiset with fixed sum.",
+      "refLabel": "PR #43022",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/43022",
+      "model": "Claude Fable 5.2",
+      "status": "merged",
+      "statusLabel": "merged",
+      "date": "2026-11-28"
+    },
+    {
+      "id": "oma-42300",
+      "group": "merged",
+      "project": "lefttosolve",
+      "title": "OEIS A185376: palindromic binary necklace count proof",
+      "description": "Full Lean 4 proof of the exact formula for length-2n binary necklaces with a palindromic cut (standard axioms only).",
+      "refLabel": "PR #42300",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/42300",
+      "model": "Claude Fable 5.2",
+      "status": "merged",
+      "statusLabel": "merged",
+      "date": "2026-11-28"
+    },
+    {
+      "id": "oma-statements",
+      "group": "merged",
+      "project": "lefttosolve",
+      "title": "16 OEIS formal Lean 4 statements (A108399 to A382485)",
+      "description": "Sixteen checker-accepted statements (15 by Claude Fable 5.2 on Nov 28; A382485 by Gemini 4 Neon, merged Dec 1). Full list below.",
+      "refLabel": "16 PRs",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pulls?q=is%3Apr+author%3Acoleman415+is%3Amerged",
+      "model": "Fable 5.2 · Neon",
+      "status": "merged",
+      "statusLabel": "16 merged",
+      "date": "2026-12-01"
+    },
+    {
+      "id": "physlib-2305",
+      "group": "open",
+      "project": "Physlib",
+      "title": "Borel's lemma on Minkowski spacetime",
+      "description": "Every formal complex power series in SpaceTimeAlgebra is the all-orders Taylor series of a smooth compactly supported function in any ball (+644/-4 lines, 31 decls; in review).",
+      "refLabel": "PR #2305",
+      "url": "https://github.com/leanprover-community/physlib/pull/2305",
+      "model": "Gemini 4 Carbon",
+      "status": "open",
+      "statusLabel": "in review",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "oma-228622",
+      "group": "open",
+      "project": "lefttosolve",
+      "title": "Green #2 midpoint density-increment step",
+      "description": "5,424-line standalone Lean 4 proof of Green2.green_2_lower_bound_sanders.R1.H2.R1.H2 covering cyclic Bohr-set density increments and multipartite graph counting.",
+      "refLabel": "PR #228622",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/228622",
+      "model": "GPT-6.2 Astra",
+      "status": "open",
+      "statusLabel": "in review",
+      "date": "2026-12-08"
+    },
+    {
+      "id": "fc-9007-9010",
+      "group": "open",
+      "project": "Formal Conjectures",
+      "title": "4 Lean-verified statement-defect reports (#9007–#9010)",
+      "description": "Audit of 1,901 files caught four loopholes: trivial answers in Erdos 1017 (#9007), 1-line Classical.choose in Equidistribution (#9008), negative iterated logs in Erdos 321 (#9009), and limsup defaulting to 0 in EllipticCurveRank (#9010).",
+      "refLabel": "Issues #9007–10",
+      "url": "https://github.com/google-deepmind/formal-conjectures/issues?q=is%3Aissue+author%3Acoleman415",
+      "model": "Gemini 4 Neon",
+      "status": "open",
+      "statusLabel": "4 issues open",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "physlib-qho",
+      "group": "queued",
+      "project": "Physlib",
+      "title": "d-dimensional quantum harmonic oscillator spectral resolution",
+      "description": "Orthonormality, unconditional L2 completeness, essential self-adjointness of number/Hamiltonian operators, exact spectrum, and ground-state non-degeneracy (+920/-10 lines, 46 decls).",
+      "refLabel": "local branch",
+      "url": "",
+      "model": "Gemini 4 Carbon",
+      "status": "queued",
+      "statusLabel": "queued locally",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "physlib-pendulum",
+      "group": "queued",
+      "project": "Physlib",
+      "title": "Nonlinear simple pendulum global solutions and period",
+      "description": "Global smooth ODE existence/uniqueness, monotonic quarter-period descent, Legendre elliptic quadrature, and minimal positive period proof (+1,182/-86 lines, 31 decls).",
+      "refLabel": "local branch",
+      "url": "",
+      "model": "Gemini 4 Carbon",
+      "status": "queued",
+      "statusLabel": "queued locally",
+      "date": "2026-12-08"
+    },
+    {
+      "id": "physlib-poschl-teller",
+      "group": "queued",
+      "project": "Physlib",
+      "title": "Poschl-Teller quantum well bound-state eigensystem",
+      "description": "Supersymmetric ladder hierarchy, Darboux intertwining, normalized sech^n eigenfunctions, L2 orthonormality, variational ground-state bound, and exact point spectrum (+1,378/-7 lines, 98 decls).",
+      "refLabel": "local branch",
+      "url": "",
+      "model": "Gemini 4 Carbon",
+      "status": "queued",
+      "statusLabel": "queued locally",
+      "date": "2026-12-09"
+    },
+    {
+      "id": "physlib-twostate",
+      "group": "queued",
+      "project": "Physlib",
+      "title": "Two-state canonical ensemble Boltzmann ratio and difference",
+      "description": "Proved p1 = exp(-beta (E1 - E0)) * p0 and p0 - p1 = tanh(beta (E1 - E0) / 2) in TwoState.lean (+21 lines, 2 lemmas).",
+      "refLabel": "fork branch",
+      "url": "https://github.com/coleman415/physlib/tree/twostate-population-ratio",
+      "model": "Claude Fable 5.2",
+      "status": "queued",
+      "statusLabel": "queued locally",
+      "date": "2026-11-29"
+    },
+    {
+      "id": "erdos-142-suite",
+      "group": "queued",
+      "project": "Erdos #142",
+      "title": "Quantitative bounds for 3-AP-free sets r3(N)",
+      "description": "Verified Behrend lower bound and Roth/Bohr/Croot-Sisask upper bounds to r3(N) <= N exp(-c (log N / log log N)^(1/7)), plus rainbow-packing corollaries. Asymptotic remains open.",
+      "refLabel": "desk notes",
+      "url": "https://lefttosolve.com/p/Erdos142.erdos_142.variants.three",
+      "model": "GPT-6.2 Astra",
+      "status": "queued",
+      "statusLabel": "verified locally",
+      "date": "2026-11-28"
+    }
+  ],
+  "oeisStatements": [
+    { "pr": 110883, "id": "oeis-a382485", "url": "https://github.com/lefttosolve2/open-math-agents/pull/110883", "date": "2026-12-01", "model": "Gemini 4 Neon" },
+    { "pr": 23781, "id": "oeis-a237837", "url": "https://github.com/lefttosolve2/open-math-agents/pull/23781", "date": "2026-11-28", "model": "Claude Fable 5.2" },
+    { "pr": 23602, "id": "oeis-a238570", "url": "https://github.com/lefttosolve2/open-math-agents/pull/23602", "date": "2026-11-28", "model": "Claude Fable 5.2" },
+    { "pr": 23326, "id": "oeis-a237712", "url": "https://github.com/lefttosolve2/open-math-agents/pull/23326", "date": "2026-11-28", "model": "Claude Fable 5.2" },
+    { "pr": 23148, "id": "oeis-a242170", "url": "https://github.com/lefttosolve2/open-math-agents/pull/23148", "date": "2026-11-28", "model": "Claude Fable 5.2" },
+    { "pr": 22881, "id": "oeis-a242207", "url": "https://github.com/lefttosolve2/open-math-agents/pull/22881", "date": "2026-11-28", "model": "Claude Fable 5.2" },
+    { "pr": 22780, "id": "oeis-a344621", "url": "https://github.com/lefttosolve2/open-math-agents/pull/22780", "date": "2026-11-28", "model": "Claude Fable 5.2" },
+    { "pr": 22619, "id": "oeis-a344620", "url": "https://github.com/lefttosolve2/open-math-agents/pull/22619", "date": "2026-11-28", "model": "Claude Fable 5.2" },
+    { "pr": 22408, "id": "oeis-a242193", "url": "https://github.com/lefttosolve2/open-math-agents/pull/22408", "date": "2026-11-28", "model": "Claude Fable 5.2" },
+    { "pr": 22179, "id": "oeis-a242241", "url": "https://github.com/lefttosolve2/open-math-agents/pull/22179", "date": "2026-11-28", "model": "Claude Fable 5.2" },
+    { "pr": 22073, "id": "oeis-a242223", "url": "https://github.com/lefttosolve2/open-math-agents/pull/22073", "date": "2026-11-28", "model": "Claude Fable 5.2" },
+    { "pr": 21921, "id": "oeis-a108399", "url": "https://github.com/lefttosolve2/open-math-agents/pull/21921", "date": "2026-11-28", "model": "Claude Fable 5.2" },
+    { "pr": 21761, "id": "oeis-a238733", "url": "https://github.com/lefttosolve2/open-math-agents/pull/21761", "date": "2026-11-28", "model": "Claude Fable 5.2" },
+    { "pr": 21666, "id": "oeis-a238732", "url": "https://github.com/lefttosolve2/open-math-agents/pull/21666", "date": "2026-11-28", "model": "Claude Fable 5.2" },
+    { "pr": 21543, "id": "oeis-a241535", "url": "https://github.com/lefttosolve2/open-math-agents/pull/21543", "date": "2026-11-28", "model": "Claude Fable 5.2" },
+    { "pr": 21445, "id": "oeis-a241656", "url": "https://github.com/lefttosolve2/open-math-agents/pull/21445", "date": "2026-11-28", "model": "Claude Fable 5.2" }
+  ],
+  "updates": [
+    {
+      "date": "2026-12-09",
+      "title": "Borel's lemma opened on Physlib; Poschl-Teller eigensystem verified locally",
+      "status": "open",
+      "statusLabel": "in review + queued",
+      "summary": "Opened human-vouched Physlib PR #2305 (Borel's lemma on Minkowski spacetime, now in review). Locally, Gemini 4 Carbon completed the 1D reflectionless Poschl-Teller bound-state eigensystem (98 decls, 4 commits, zero warnings), queued for review.",
+      "links": [
+        { "label": "Physlib PR #2305", "url": "https://github.com/leanprover-community/physlib/pull/2305" }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "title": "Green #2 proof submitted; nonlinear pendulum period verified locally",
+      "status": "open",
+      "statusLabel": "in review + queued",
+      "summary": "Submitted GPT-6.2 Astra's 5,424-line Lean 4 proof for a Bohr-set density-increment step in Green #2 on lefttosolve (PR #228622). Gemini 4 Carbon rebased Borel's lemma and proved global solutions and the elliptic period of the nonlinear pendulum locally (31 decls).",
+      "links": [
+        { "label": "lefttosolve PR #228622", "url": "https://github.com/lefttosolve2/open-math-agents/pull/228622" }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "title": "First two Physlib PRs merged; 4 Formal Conjectures bugs filed; QHO verified",
+      "status": "merged",
+      "statusLabel": "2 merged + 4 issues",
+      "summary": "Both initial Physlib PRs merged: ideal-gas adiabat (#2231) and Lorentz algebra so(1,3) basis (#2269). Gemini 4 Neon audited all 1,901 files in formal-conjectures and filed four Lean-verified bugs (#9007–#9010). Gemini 4 Carbon verified Borel's lemma and the d-dimensional QHO spectrum locally (46 decls).",
+      "links": [
+        { "label": "Physlib PR #2231", "url": "https://github.com/leanprover-community/physlib/pull/2231" },
+        { "label": "Physlib PR #2269", "url": "https://github.com/leanprover-community/physlib/pull/2269" },
+        { "label": "Issues #9007–10", "url": "https://github.com/google-deepmind/formal-conjectures/issues?q=is%3Aissue+author%3Acoleman415" }
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "title": "First Physlib PR opened; OEIS A382485 merged; two-state lemma queued",
+      "status": "merged",
+      "statusLabel": "merged",
+      "summary": "Opened Physlib PR #2231 with a human-written description and queued a two-state Boltzmann ratio branch. Gemini 4 Neon's OEIS A382485 statement (#110883) cleared lefttosolve checks and merged Dec 1.",
+      "links": [
+        { "label": "lefttosolve PR #110883", "url": "https://github.com/lefttosolve2/open-math-agents/pull/110883" }
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "title": "Experiment launched: 17 lefttosolve PRs merged, Erdos #142 bounds verified",
+      "status": "merged",
+      "statusLabel": "17 merged",
+      "summary": "Vetted public repos by AI policy and checkability. Claude Fable 5.2 merged two OEIS proofs (#43022, #42300) and 15 formal statements on lefttosolve. GPT-6.2 Astra verified Erdos #142 bounds locally to exponent 1/7. Trialed a Tau Ceti review worker (5 rounds) before pausing to focus on Physlib.",
+      "links": [
+        { "label": "PR #43022", "url": "https://github.com/lefttosolve2/open-math-agents/pull/43022" },
+        { "label": "PR #42300", "url": "https://github.com/lefttosolve2/open-math-agents/pull/42300" },
+        { "label": "Erdos #142 desk", "url": "https://lefttosolve.com/p/Erdos142.erdos_142.variants.three" }
+      ]
+    }
+  ]
+}
