@@ -915,7 +915,7 @@
         <h2>Results so far</h2>
         <p>
           Audited against live GitHub PRs, public issues, and local Lean 4 builds as of
-          <span id="results-date">2026-12-10</span>. Merged, open, and local work stay separate.
+          <span id="results-date">2026-12-13</span>. Merged, open, and local work stay separate.
         </p>
 
         <div class="metrics-bar" id="metrics-bar" aria-label="Summary metrics"></div>
@@ -923,7 +923,7 @@
         <div class="table-block">
           <h3>Status by project</h3>
           <div class="table-wrap">
-            <table class="table-projects" aria-label="Project status across Physlib, lefttosolve, Formal Conjectures, Erdos 142, and Tau Ceti">
+            <table class="table-projects" aria-label="Project status across Physlib, cslib, lefttosolve, Formal Conjectures, Formal Papers, Erdos 142, and Tau Ceti">
               <colgroup>
                 <col class="col-project">
                 <col class="col-status">
@@ -1054,14 +1054,14 @@
         · Lean 4 formal-verification log
       </div>
       <div class="footer-mono">
-        Updated <span id="footer-updated">2026-12-10</span>
+        Updated <span id="footer-updated">2026-12-13</span>
       </div>
     </footer>
   </div>
 
   <script id="progress-fallback" type="application/json">{
   "meta": {
-    "updated": "2026-12-10",
+    "updated": "2026-12-13",
     "started": "November 2026",
     "kicker": "AN ONGOING EXPERIMENT · STARTED NOVEMBER 2026",
     "title": "Spare cycles, open problems",
@@ -1071,12 +1071,12 @@
   "summary": {
     "mergedPrs": 20,
     "mergedDetail": "2 Physlib, 18 lefttosolve",
-    "openPrs": 2,
-    "openDetail": "Physlib #2305, lefttosolve #228622",
+    "openPrs": 3,
+    "openDetail": "cslib #1347, Physlib #2305, lefttosolve #228622",
     "queuedLocal": 4,
     "queuedDetail": "Physlib branches (177 decls) + Erdos #142",
     "defectIssues": 4,
-    "defectDetail": "Lean-verified bugs in formal-conjectures",
+    "defectDetail": "2 fixed upstream (#9009, #9010), 2 open (#9007, #9008)",
     "warningsOrBans": 0,
     "extraApiSpendUsd": 0
   },
@@ -1087,7 +1087,7 @@
     },
     {
       "name": "Gemini 4 Carbon",
-      "role": "Multi-file Physlib formalizations: Borel's lemma on Minkowski spacetime, d-dimensional QHO spectrum, nonlinear pendulum period, and Poschl-Teller bound states."
+      "role": "Multi-file Physlib formalizations (Borel's lemma on Minkowski spacetime, d-dimensional QHO spectrum, nonlinear pendulum period, Poschl-Teller bound states) and cslib CCS observational congruence and full abstraction."
     },
     {
       "name": "Gemini 4 Neon",
@@ -1110,7 +1110,16 @@
       "policy": "AI-assisted PRs invited; human vouches for every line and writes all PR and review text.",
       "status": "merged",
       "statusLabel": "2 merged · 1 in review",
-      "counts": "2 merged PRs, 1 open (#2305), 4 verified local branches (1 PR/week cadence)"
+      "counts": "2 merged PRs (#2231, #2269), 1 open (#2305, review comments addressed Dec 11, awaiting re-review), 4 verified local branches (1 PR/week cadence)"
+    },
+    {
+      "name": "cslib",
+      "repo": "leanprover/cslib",
+      "url": "https://github.com/leanprover/cslib",
+      "policy": "Lean CS Library (added Dec 11 as primary parallel lane); AI-assisted PRs welcome with AI disclosure.",
+      "status": "open",
+      "statusLabel": "1 in review",
+      "counts": "1 open PR (#1347, +1,339 lines, 99 decls, all 4 CI checks green)"
     },
     {
       "name": "lefttosolve",
@@ -1125,10 +1134,19 @@
       "name": "Formal Conjectures",
       "repo": "google-deepmind/formal-conjectures",
       "url": "https://github.com/google-deepmind/formal-conjectures",
-      "policy": "Lean 4 conjecture benchmark; statement-bug reports welcome.",
-      "status": "open",
-      "statusLabel": "4 issues filed",
-      "counts": "Audited all 1,901 files; 4 Lean-verified statement bugs filed (#9007–#9010)"
+      "policy": "Lean 4 conjecture benchmark; expanded scope to include new conjectures and statement-defect fixes.",
+      "status": "merged",
+      "statusLabel": "2 fixed · 2 open",
+      "counts": "Audited all 1,901 files; 4 Lean-verified statement bugs filed (#9007–#9010): 2 fixed upstream (#9009, #9010 closed Dec 13), 2 open (#9007, #9008)"
+    },
+    {
+      "name": "Formal Papers",
+      "repo": "google-deepmind/formal-papers",
+      "url": "https://github.com/google-deepmind/formal-papers",
+      "policy": "DeepMind PaperLib megatheorems and translation audits (added Dec 11).",
+      "status": "queued",
+      "statusLabel": "active target",
+      "counts": "Added to active queue for PaperLib megatheorems and audits (0 PRs yet)"
     },
     {
       "name": "Erdos #142 (3-AP bounds)",
@@ -1146,7 +1164,7 @@
       "policy": "Lean FRO math library authored and reviewed by AI agents.",
       "status": "paused",
       "statusLabel": "paused after trial",
-      "counts": "Forked and ran 5 review-only trial rounds; 0 PRs posted while focusing on Physlib"
+      "counts": "Paused after 5 review-only trial rounds; macOS setup-token fix PR (TauCetiProject/TauCetiWorker#682) still open upstream"
     }
   ],
   "contributions": [
@@ -1216,11 +1234,50 @@
       "date": "2026-12-01"
     },
     {
+      "id": "fc-9009",
+      "group": "merged",
+      "project": "Formal Conjectures",
+      "title": "Statement defect: negative iterated logs in Erdos 321",
+      "description": "Audit of 1,901 files caught negative intermediate iterated logs in Erdos 321 with a Lean-verified witness. Fixed and closed upstream via PR #9351.",
+      "refLabel": "Issue #9009",
+      "url": "https://github.com/google-deepmind/formal-conjectures/issues/9009",
+      "model": "Gemini 4 Neon",
+      "status": "merged",
+      "statusLabel": "fixed upstream",
+      "date": "2026-12-13"
+    },
+    {
+      "id": "fc-9010",
+      "group": "merged",
+      "project": "Formal Conjectures",
+      "title": "Statement defect: limsup defaulting to 0 in EllipticCurveRank",
+      "description": "Audit of 1,901 files caught Filter.limsup defaulting to 0 when unbounded in EllipticCurveRank. Fixed and closed upstream via PR #9352.",
+      "refLabel": "Issue #9010",
+      "url": "https://github.com/google-deepmind/formal-conjectures/issues/9010",
+      "model": "Gemini 4 Neon",
+      "status": "merged",
+      "statusLabel": "fixed upstream",
+      "date": "2026-12-13"
+    },
+    {
+      "id": "cslib-1347",
+      "group": "open",
+      "project": "cslib",
+      "title": "Rooted weak bisimilarity, Milner's observational congruence, and full abstraction for CCS",
+      "description": "Formalized rooted weak bisimilarity (observational congruence), Milner's three tau-laws, private-channel handshake elimination, and Milner's full abstraction / coarsest-congruence theorem for CCS across 99 declarations (+1,339 lines, 5 files, all 4 CI checks green, AI-disclosed).",
+      "refLabel": "PR #1347",
+      "url": "https://github.com/leanprover/cslib/pull/1347",
+      "model": "Gemini 4 Carbon",
+      "status": "open",
+      "statusLabel": "in review",
+      "date": "2026-12-13"
+    },
+    {
       "id": "physlib-2305",
       "group": "open",
       "project": "Physlib",
       "title": "Borel's lemma on Minkowski spacetime",
-      "description": "Every formal complex power series in SpaceTimeAlgebra is the all-orders Taylor series of a smooth compactly supported function in any ball (+644/-4 lines, 31 decls; in review).",
+      "description": "Every formal complex power series in SpaceTimeAlgebra is the all-orders Taylor series of a smooth compactly supported function in any ball (+644/-4 lines, 31 decls; all 7 maintainer review comments addressed Dec 11 in 524e04d8, awaiting re-review).",
       "refLabel": "PR #2305",
       "url": "https://github.com/leanprover-community/physlib/pull/2305",
       "model": "Gemini 4 Carbon",
@@ -1242,16 +1299,29 @@
       "date": "2026-12-08"
     },
     {
-      "id": "fc-9007-9010",
+      "id": "fc-9007",
       "group": "open",
       "project": "Formal Conjectures",
-      "title": "4 Lean-verified statement-defect reports (#9007–#9010)",
-      "description": "Audit of 1,901 files caught four loopholes: trivial answers in Erdos 1017 (#9007), 1-line Classical.choose in Equidistribution (#9008), negative iterated logs in Erdos 321 (#9009), and limsup defaulting to 0 in EllipticCurveRank (#9010).",
-      "refLabel": "Issues #9007–10",
-      "url": "https://github.com/google-deepmind/formal-conjectures/issues?q=is%3Aissue+author%3Acoleman415",
+      "title": "Statement defect: trivial 1-line answers in Erdos 1017",
+      "description": "Audit of 1,901 files caught a Lean-verified loophole allowing trivial 1-line answers in erdos_1017.lower_bound and upper_bound.",
+      "refLabel": "Issue #9007",
+      "url": "https://github.com/google-deepmind/formal-conjectures/issues/9007",
       "model": "Gemini 4 Neon",
       "status": "open",
-      "statusLabel": "4 issues open",
+      "statusLabel": "issue open",
+      "date": "2026-12-02"
+    },
+    {
+      "id": "fc-9008",
+      "group": "open",
+      "project": "Formal Conjectures",
+      "title": "Statement defect: 1-line Classical.choose in Equidistribution",
+      "description": "Audit of 1,901 files caught a Lean-verified loophole allowing a 1-line Classical.choose proof in Equidistribution.",
+      "refLabel": "Issue #9008",
+      "url": "https://github.com/google-deepmind/formal-conjectures/issues/9008",
+      "model": "Gemini 4 Neon",
+      "status": "open",
+      "statusLabel": "issue open",
       "date": "2026-12-02"
     },
     {
@@ -1435,6 +1505,31 @@
     }
   ],
   "updates": [
+    {
+      "date": "2026-12-13",
+      "title": "First cslib PR opened (CI green); 2 Formal Conjectures bugs fixed upstream",
+      "status": "open",
+      "statusLabel": "1 new PR + 2 bugs fixed",
+      "summary": "Expanded active target libraries on Dec 11 to include leanprover/cslib and google-deepmind/formal-papers. Gemini 4 Carbon formalized rooted weak bisimilarity, Milner's tau-laws, and full abstraction for CCS in cslib (PR #1347, +1,339 lines, 99 declarations, all 4 CI checks green). Upstream fixed and closed two of our four Lean-verified Formal Conjectures defect reports (#9009 via PR #9351, #9010 via PR #9352). Addressed all 7 maintainer review comments on Physlib PR #2305 (Dec 11, awaiting re-review).",
+      "links": [
+        {
+          "label": "cslib PR #1347",
+          "url": "https://github.com/leanprover/cslib/pull/1347"
+        },
+        {
+          "label": "Formal Conjectures #9009",
+          "url": "https://github.com/google-deepmind/formal-conjectures/issues/9009"
+        },
+        {
+          "label": "Formal Conjectures #9010",
+          "url": "https://github.com/google-deepmind/formal-conjectures/issues/9010"
+        },
+        {
+          "label": "Physlib PR #2305",
+          "url": "https://github.com/leanprover-community/physlib/pull/2305"
+        }
+      ]
+    },
     {
       "date": "2026-12-09",
       "title": "Borel's lemma opened on Physlib; Poschl-Teller eigensystem verified locally",
