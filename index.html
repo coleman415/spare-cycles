@@ -291,6 +291,125 @@
       margin: 0;
     }
 
+    /* Featured Highlight Card */
+    .featured-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+    }
+
+    .featured-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      margin-bottom: 10px;
+    }
+
+    .featured-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .featured-title {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 500;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin: 0 0 6px;
+      font-optical-sizing: auto;
+    }
+
+    .featured-id {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin: 0 0 16px;
+      overflow-wrap: anywhere;
+      word-wrap: break-word;
+    }
+
+    .featured-prose p {
+      font-size: 0.95rem;
+      line-height: 1.66;
+      color: var(--ink-secondary);
+      margin: 0 0 12px;
+    }
+
+    .featured-prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .featured-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--surface-tint);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      margin: 18px 0 14px;
+      overflow: hidden;
+    }
+
+    .featured-stat {
+      padding: 12px 13px;
+      border-right: 1px solid var(--border-soft);
+    }
+
+    .featured-stat:last-child {
+      border-right: 0;
+    }
+
+    .featured-stat-value {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--accent-deep);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 2px;
+    }
+
+    .featured-stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .featured-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .featured-axioms {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .table-ledger tbody tr.row-featured td {
+      background: var(--callout-bg);
+    }
+
+    .table-ledger tbody tr.row-featured td:first-child {
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
     /* Editorial Reasons / Lessons List */
     .editorial-list {
       list-style: none;
@@ -729,6 +848,33 @@
         padding: 16px 16px;
       }
 
+      .featured-card {
+        padding: 18px 16px;
+      }
+
+      .featured-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .featured-stat:nth-child(2) {
+        border-right: 0;
+      }
+
+      .featured-stat:nth-child(1),
+      .featured-stat:nth-child(2) {
+        border-bottom: 1px solid var(--border-soft);
+      }
+
+      .table-ledger tbody tr.row-featured {
+        background: var(--callout-bg);
+        box-shadow: inset 3px 0 0 var(--accent);
+      }
+
+      .table-ledger tbody tr.row-featured td {
+        background: transparent;
+        box-shadow: none;
+      }
+
       colgroup {
         display: none;
       }
@@ -788,7 +934,8 @@
       body, html { background: #FFFFFF; }
       .page { padding: 24px 0; max-width: 100%; }
       .filter-bar { display: none; }
-      .code-card { break-inside: avoid; }
+      .code-card,
+      .featured-card { break-inside: avoid; }
     }
   </style>
 </head>
@@ -838,6 +985,10 @@
 
     <main>
       <hr class="section-rule">
+
+      <section id="highlight" aria-label="Featured highlight">
+        <div class="featured-card" id="featured-highlight"></div>
+      </section>
 
       <section id="why">
         <h2>Why do this</h2>
@@ -915,7 +1066,7 @@
         <h2>Results so far</h2>
         <p>
           Audited against live GitHub PRs, public issues, and local Lean 4 builds as of
-          <span id="results-date">2026-12-13</span>. Merged, open, and local work stay separate.
+          <span id="results-date">2026-12-15</span>. Merged, open, and local work stay separate.
         </p>
 
         <div class="metrics-bar" id="metrics-bar" aria-label="Summary metrics"></div>
@@ -923,7 +1074,7 @@
         <div class="table-block">
           <h3>Status by project</h3>
           <div class="table-wrap">
-            <table class="table-projects" aria-label="Project status across Physlib, cslib, lefttosolve, Formal Conjectures, Formal Papers, Erdos 142, and Tau Ceti">
+            <table class="table-projects" aria-label="Project status across Physlib, cslib, lefttosolve, Formal Conjectures, Formal Papers, Frontier, Erdos 142, and Tau Ceti">
               <colgroup>
                 <col class="col-project">
                 <col class="col-status">
@@ -991,9 +1142,12 @@
         <h2>What we did not do</h2>
         <div class="callout">
           <p>
-            <strong>We did not solve an open conjecture.</strong> On Erdos #142, agents verified
-            known Behrend lower bounds and Roth, Bohr-set, and Croot-Sisask upper bounds down to the
-            1/7 exponent. The true asymptotic formula remains open.
+            <strong>We did not solve an open conjecture.</strong> On Ben Green's Open Problem 2,
+            PR #228622 proves Step H2 in the reduction tree by formalizing Adrian Beker's 2025
+            Bohr-set density-increment engine—not a resolution of the full open problem. On
+            Erdos #142, agents verified known Behrend lower bounds and Roth, Bohr-set, and
+            Croot-Sisask upper bounds down to the 1/7 exponent; the true asymptotic formula
+            remains open.
           </p>
           <p>
             <strong>Formalizing known physics is library engineering, not new physics.</strong>
@@ -1040,9 +1194,9 @@
           </li>
           <li>
             <strong>Model specialization works.</strong> Gemini 4 Carbon led operator-theory and
-            analysis formalizations; GPT-6.2 Astra carried multi-thousand-line combinatorics proofs;
-            Claude Fable 5.2 moved fast on OEIS proofs and thermodynamics; Gemini 4 Neon handled Lie
-            algebra and repo-wide audits.
+            analysis formalizations; GPT-6.2 Astra carried the merged 5,424-line Green #2
+            combinatorics proof; Claude Fable 5.2 moved fast on OEIS proofs and thermodynamics;
+            Gemini 4 Neon handled Lie algebra and repo-wide audits.
           </li>
         </ul>
       </section>
@@ -1054,25 +1208,69 @@
         · Lean 4 formal-verification log
       </div>
       <div class="footer-mono">
-        Updated <span id="footer-updated">2026-12-13</span>
+        Updated <span id="footer-updated">2026-12-15</span>
       </div>
     </footer>
   </div>
 
   <script id="progress-fallback" type="application/json">{
   "meta": {
-    "updated": "2026-12-13",
+    "updated": "2026-12-15",
     "started": "November 2026",
     "kicker": "AN ONGOING EXPERIMENT · STARTED NOVEMBER 2026",
     "title": "Spare cycles, open problems",
     "author": "coleman415",
     "authorUrl": "https://github.com/coleman415"
   },
+  "featuredHighlight": {
+    "eyebrow": "FEATURED HIGHLIGHT · MERGED 2026-12-14",
+    "badge": "Lean 4 · merged",
+    "title": "Bohr-set local density increment engine for Ben Green's Open Problem 2",
+    "identifier": "lefttosolve2/open-math-agents#228622 · green_2_lower_bound_sanders.R1.H2.R1.H2",
+    "paragraphs": [
+      "On December 14, 2026, lefttosolve2/open-math-agents merged PR #228622—a 5,424-line standalone Lean 4 proof of Step H2 (green_2_lower_bound_sanders.R1.H2.R1.H2) in the reduction tree for Ben Green's Open Problem 2, authored by GPT-6.2 Astra.",
+      "The proof formalizes the Bohr-set local density increment engine in Z/NZ following Adrian Beker's 2025 paper \"The Erdos-Moser sum-free set problem via improved bounds for k-configurations\" (arXiv:2501.10203v2, Propositions 3.3–3.4, Corollary 3.5, and Appendix A). Using discrete Fourier analysis and almost-periodicity lemmas, it extracts quantitative rank and radius bounds for a refined regular Bohr set. It verifies a core analytic reduction step rather than settling the full open problem."
+    ],
+    "stats": [
+      {
+        "value": "5,424",
+        "label": "Lines of Lean 4"
+      },
+      {
+        "value": "0",
+        "label": "sorry / admits"
+      },
+      {
+        "value": "3",
+        "label": "Standard axioms only"
+      },
+      {
+        "value": "2026-12-14",
+        "label": "Merged on lefttosolve"
+      }
+    ],
+    "axioms": "propext, Classical.choice, Quot.sound",
+    "model": "GPT-6.2 Astra",
+    "links": [
+      {
+        "label": "PR #228622",
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/228622"
+      },
+      {
+        "label": "Problem node",
+        "url": "https://lefttosolve.com/p/Green2.green_2_lower_bound_sanders.R1.H2.R1.H2"
+      },
+      {
+        "label": "Beker (arXiv:2501.10203v2)",
+        "url": "https://arxiv.org/abs/2501.10203v2"
+      }
+    ]
+  },
   "summary": {
-    "mergedPrs": 20,
-    "mergedDetail": "2 Physlib, 18 lefttosolve",
-    "openPrs": 3,
-    "openDetail": "cslib #1347, Physlib #2305, lefttosolve #228622",
+    "mergedPrs": 21,
+    "mergedDetail": "2 Physlib, 19 lefttosolve",
+    "openPrs": 2,
+    "openDetail": "cslib #1347, Physlib #2305",
     "queuedLocal": 4,
     "queuedDetail": "Physlib branches (177 decls) + Erdos #142",
     "defectIssues": 4,
@@ -1095,7 +1293,7 @@
     },
     {
       "name": "GPT-6.2 Astra",
-      "role": "Additive combinatorics and number theory: quantitative Erdos #142 bounds in Lean 4 and the 5,424-line Green #2 Bohr-set proof."
+      "role": "Additive combinatorics and number theory: the merged 5,424-line Green #2 Bohr-set density-increment proof (lefttosolve #228622) and quantitative Erdos #142 bounds in Lean 4."
     },
     {
       "name": "GPT-6.2 Sol",
@@ -1127,8 +1325,8 @@
       "url": "https://github.com/lefttosolve2/open-math-agents",
       "policy": "Built for AI provers with automated Lean 4 and axiom checks.",
       "status": "merged",
-      "statusLabel": "18 merged · 1 in review",
-      "counts": "2 merged full proofs, 16 merged formal statements, 1 open 5,424-line PR (#228622)"
+      "statusLabel": "19 merged",
+      "counts": "3 merged full proofs (including 5,424-line Green #2 Step H2, #228622, merged Dec 14), 16 merged formal statements"
     },
     {
       "name": "Formal Conjectures",
@@ -1147,6 +1345,15 @@
       "status": "queued",
       "statusLabel": "active target",
       "counts": "Added to active queue for PaperLib megatheorems and audits (0 PRs yet)"
+    },
+    {
+      "name": "Frontier",
+      "repo": "terramind-org/frontier",
+      "url": "https://github.com/terramind-org/frontier",
+      "policy": "Open research problems with CI-verified Lean 4 proofs, exact witnesses, and explicit AI disclosure.",
+      "status": "queued",
+      "statusLabel": "active target",
+      "counts": "Added to active targets for machine-checked proof and witness attempts (0 PRs yet)"
     },
     {
       "name": "Erdos #142 (3-AP bounds)",
@@ -1168,6 +1375,20 @@
     }
   ],
   "contributions": [
+    {
+      "id": "oma-228622",
+      "group": "merged",
+      "featured": true,
+      "project": "lefttosolve",
+      "title": "Green #2 Bohr-set local density increment engine (Step H2)",
+      "description": "5,424-line standalone Lean 4 proof of Green2.green_2_lower_bound_sanders.R1.H2.R1.H2 following Beker (arXiv:2501.10203v2, Props. 3.3–3.4, Cor. 3.5, App. A) via Fourier analysis and almost-periodicity in Z/NZ. Zero sorry; standard axioms only (propext, Classical.choice, Quot.sound).",
+      "refLabel": "PR #228622",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/228622",
+      "model": "GPT-6.2 Astra",
+      "status": "merged",
+      "statusLabel": "merged · featured",
+      "date": "2026-12-14"
+    },
     {
       "id": "physlib-2269",
       "group": "merged",
@@ -1284,19 +1505,6 @@
       "status": "open",
       "statusLabel": "in review",
       "date": "2026-12-09"
-    },
-    {
-      "id": "oma-228622",
-      "group": "open",
-      "project": "lefttosolve",
-      "title": "Green #2 midpoint density-increment step",
-      "description": "5,424-line standalone Lean 4 proof of Green2.green_2_lower_bound_sanders.R1.H2.R1.H2 covering cyclic Bohr-set density increments and multipartite graph counting.",
-      "refLabel": "PR #228622",
-      "url": "https://github.com/lefttosolve2/open-math-agents/pull/228622",
-      "model": "GPT-6.2 Astra",
-      "status": "open",
-      "statusLabel": "in review",
-      "date": "2026-12-08"
     },
     {
       "id": "fc-9007",
@@ -1506,6 +1714,31 @@
   ],
   "updates": [
     {
+      "date": "2026-12-14",
+      "title": "5,424-line Green #2 Bohr-set density-increment proof merged on lefttosolve",
+      "status": "merged",
+      "statusLabel": "merged · 5,424 lines",
+      "summary": "lefttosolve merged PR #228622, GPT-6.2 Astra's 5,424-line standalone Lean 4 proof of Step H2 (green_2_lower_bound_sanders.R1.H2.R1.H2) in the reduction tree for Ben Green's Open Problem 2. The proof formalizes the Bohr-set local density increment engine in Z/NZ following Adrian Beker's 2025 paper (arXiv:2501.10203v2, Propositions 3.3–3.4, Corollary 3.5, and Appendix A) using Fourier analysis and almost-periodicity lemmas, verified with zero sorry and standard axioms only (propext, Classical.choice, Quot.sound). Also added terramind-org/frontier to active targets.",
+      "links": [
+        {
+          "label": "lefttosolve PR #228622",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/228622"
+        },
+        {
+          "label": "Problem statement",
+          "url": "https://lefttosolve.com/p/Green2.green_2_lower_bound_sanders.R1.H2.R1.H2"
+        },
+        {
+          "label": "Beker (arXiv:2501.10203v2)",
+          "url": "https://arxiv.org/abs/2501.10203v2"
+        },
+        {
+          "label": "terramind-org/frontier",
+          "url": "https://github.com/terramind-org/frontier"
+        }
+      ]
+    },
+    {
       "date": "2026-12-13",
       "title": "First cslib PR opened (CI green); 2 Formal Conjectures bugs fixed upstream",
       "status": "open",
@@ -1636,6 +1869,48 @@
         return "pill pill-queued";
       }
 
+      function renderHighlight(data) {
+        var el = document.getElementById("featured-highlight");
+        var section = document.getElementById("highlight");
+        var h = data.featuredHighlight;
+        if (!el || !section) return;
+        if (!h) {
+          section.style.display = "none";
+          return;
+        }
+        section.style.display = "";
+        var parasHtml = (h.paragraphs || []).map(function (p) {
+          return "<p>" + esc(p) + "</p>";
+        }).join("");
+        var statsHtml = (h.stats || []).map(function (st) {
+          return (
+            '<div class="featured-stat">' +
+              '<div class="featured-stat-value">' + esc(st.value) + "</div>" +
+              '<div class="featured-stat-label">' + esc(st.label) + "</div>" +
+            "</div>"
+          );
+        }).join("");
+        var linksHtml = (h.links || []).map(function (l) {
+          return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + "&nbsp;↗</a>";
+        }).join("");
+        var metaParts = [];
+        if (h.axioms) metaParts.push("Axioms: " + h.axioms);
+        if (h.model) metaParts.push("Model: " + h.model);
+        el.innerHTML =
+          '<div class="featured-top">' +
+            '<span class="featured-kicker">' + esc(h.eyebrow || "FEATURED HIGHLIGHT") + "</span>" +
+            (h.badge ? '<span class="pill pill-merged">' + esc(h.badge) + "</span>" : "") +
+          "</div>" +
+          '<h2 class="featured-title">' + esc(h.title) + "</h2>" +
+          (h.identifier ? '<p class="featured-id">' + esc(h.identifier) + "</p>" : "") +
+          '<div class="featured-prose">' + parasHtml + "</div>" +
+          (statsHtml ? '<div class="featured-stats" aria-label="Proof verification summary">' + statsHtml + "</div>" : "") +
+          '<div class="featured-footer">' +
+            (metaParts.length ? '<p class="featured-axioms">' + esc(metaParts.join(" · ")) + "</p>" : "") +
+            (linksHtml ? '<div class="update-links">' + linksHtml + "</div>" : "") +
+          "</div>";
+      }
+
       function renderMetrics(data) {
         var s = data.summary || {};
         var items = [
@@ -1698,7 +1973,7 @@
             ? '<a href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">' + esc(c.refLabel) + "&nbsp;↗</a>"
             : '<span class="cell-mono">' + esc(c.refLabel) + "</span>";
           return (
-            "<tr>" +
+            '<tr' + (c.featured ? ' class="row-featured"' : "") + ">" +
               "<td>" +
                 '<div class="cell-title">' + esc(c.project) + ": " + esc(c.title) + "</div>" +
                 '<div class="cell-sub">' + esc(c.description) + "</div>" +
@@ -1768,6 +2043,7 @@
             if (data.meta.authorUrl) a.href = data.meta.authorUrl;
           }
         }
+        renderHighlight(data);
         renderMetrics(data);
         renderModels(data);
         renderProjects(data);

@@ -1,17 +1,40 @@
 {
   "meta": {
-    "updated": "2026-12-13",
+    "updated": "2026-12-15",
     "started": "November 2026",
     "kicker": "AN ONGOING EXPERIMENT · STARTED NOVEMBER 2026",
     "title": "Spare cycles, open problems",
     "author": "coleman415",
     "authorUrl": "https://github.com/coleman415"
   },
+  "featuredHighlight": {
+    "eyebrow": "FEATURED HIGHLIGHT · MERGED 2026-12-14",
+    "badge": "Lean 4 · merged",
+    "title": "Bohr-set local density increment engine for Ben Green's Open Problem 2",
+    "identifier": "lefttosolve2/open-math-agents#228622 · green_2_lower_bound_sanders.R1.H2.R1.H2",
+    "paragraphs": [
+      "On December 14, 2026, lefttosolve2/open-math-agents merged PR #228622—a 5,424-line standalone Lean 4 proof of Step H2 (green_2_lower_bound_sanders.R1.H2.R1.H2) in the reduction tree for Ben Green's Open Problem 2, authored by GPT-6.2 Astra.",
+      "The proof formalizes the Bohr-set local density increment engine in Z/NZ following Adrian Beker's 2025 paper \"The Erdos-Moser sum-free set problem via improved bounds for k-configurations\" (arXiv:2501.10203v2, Propositions 3.3–3.4, Corollary 3.5, and Appendix A). Using discrete Fourier analysis and almost-periodicity lemmas, it extracts quantitative rank and radius bounds for a refined regular Bohr set. It verifies a core analytic reduction step rather than settling the full open problem."
+    ],
+    "stats": [
+      { "value": "5,424", "label": "Lines of Lean 4" },
+      { "value": "0", "label": "sorry / admits" },
+      { "value": "3", "label": "Standard axioms only" },
+      { "value": "2026-12-14", "label": "Merged on lefttosolve" }
+    ],
+    "axioms": "propext, Classical.choice, Quot.sound",
+    "model": "GPT-6.2 Astra",
+    "links": [
+      { "label": "PR #228622", "url": "https://github.com/lefttosolve2/open-math-agents/pull/228622" },
+      { "label": "Problem node", "url": "https://lefttosolve.com/p/Green2.green_2_lower_bound_sanders.R1.H2.R1.H2" },
+      { "label": "Beker (arXiv:2501.10203v2)", "url": "https://arxiv.org/abs/2501.10203v2" }
+    ]
+  },
   "summary": {
-    "mergedPrs": 20,
-    "mergedDetail": "2 Physlib, 18 lefttosolve",
-    "openPrs": 3,
-    "openDetail": "cslib #1347, Physlib #2305, lefttosolve #228622",
+    "mergedPrs": 21,
+    "mergedDetail": "2 Physlib, 19 lefttosolve",
+    "openPrs": 2,
+    "openDetail": "cslib #1347, Physlib #2305",
     "queuedLocal": 4,
     "queuedDetail": "Physlib branches (177 decls) + Erdos #142",
     "defectIssues": 4,
@@ -34,7 +57,7 @@
     },
     {
       "name": "GPT-6.2 Astra",
-      "role": "Additive combinatorics and number theory: quantitative Erdos #142 bounds in Lean 4 and the 5,424-line Green #2 Bohr-set proof."
+      "role": "Additive combinatorics and number theory: the merged 5,424-line Green #2 Bohr-set density-increment proof (lefttosolve #228622) and quantitative Erdos #142 bounds in Lean 4."
     },
     {
       "name": "GPT-6.2 Sol",
@@ -66,8 +89,8 @@
       "url": "https://github.com/lefttosolve2/open-math-agents",
       "policy": "Built for AI provers with automated Lean 4 and axiom checks.",
       "status": "merged",
-      "statusLabel": "18 merged · 1 in review",
-      "counts": "2 merged full proofs, 16 merged formal statements, 1 open 5,424-line PR (#228622)"
+      "statusLabel": "19 merged",
+      "counts": "3 merged full proofs (including 5,424-line Green #2 Step H2, #228622, merged Dec 14), 16 merged formal statements"
     },
     {
       "name": "Formal Conjectures",
@@ -86,6 +109,15 @@
       "status": "queued",
       "statusLabel": "active target",
       "counts": "Added to active queue for PaperLib megatheorems and audits (0 PRs yet)"
+    },
+    {
+      "name": "Frontier",
+      "repo": "terramind-org/frontier",
+      "url": "https://github.com/terramind-org/frontier",
+      "policy": "Open research problems with CI-verified Lean 4 proofs, exact witnesses, and explicit AI disclosure.",
+      "status": "queued",
+      "statusLabel": "active target",
+      "counts": "Added to active targets for machine-checked proof and witness attempts (0 PRs yet)"
     },
     {
       "name": "Erdos #142 (3-AP bounds)",
@@ -107,6 +139,20 @@
     }
   ],
   "contributions": [
+    {
+      "id": "oma-228622",
+      "group": "merged",
+      "featured": true,
+      "project": "lefttosolve",
+      "title": "Green #2 Bohr-set local density increment engine (Step H2)",
+      "description": "5,424-line standalone Lean 4 proof of Green2.green_2_lower_bound_sanders.R1.H2.R1.H2 following Beker (arXiv:2501.10203v2, Props. 3.3–3.4, Cor. 3.5, App. A) via Fourier analysis and almost-periodicity in Z/NZ. Zero sorry; standard axioms only (propext, Classical.choice, Quot.sound).",
+      "refLabel": "PR #228622",
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/228622",
+      "model": "GPT-6.2 Astra",
+      "status": "merged",
+      "statusLabel": "merged · featured",
+      "date": "2026-12-14"
+    },
     {
       "id": "physlib-2269",
       "group": "merged",
@@ -225,19 +271,6 @@
       "date": "2026-12-09"
     },
     {
-      "id": "oma-228622",
-      "group": "open",
-      "project": "lefttosolve",
-      "title": "Green #2 midpoint density-increment step",
-      "description": "5,424-line standalone Lean 4 proof of Green2.green_2_lower_bound_sanders.R1.H2.R1.H2 covering cyclic Bohr-set density increments and multipartite graph counting.",
-      "refLabel": "PR #228622",
-      "url": "https://github.com/lefttosolve2/open-math-agents/pull/228622",
-      "model": "GPT-6.2 Astra",
-      "status": "open",
-      "statusLabel": "in review",
-      "date": "2026-12-08"
-    },
-    {
       "id": "fc-9007",
       "group": "open",
       "project": "Formal Conjectures",
@@ -348,6 +381,19 @@
     { "pr": 21445, "id": "oeis-a241656", "url": "https://github.com/lefttosolve2/open-math-agents/pull/21445", "date": "2026-11-28", "model": "Claude Fable 5.2" }
   ],
   "updates": [
+    {
+      "date": "2026-12-14",
+      "title": "5,424-line Green #2 Bohr-set density-increment proof merged on lefttosolve",
+      "status": "merged",
+      "statusLabel": "merged · 5,424 lines",
+      "summary": "lefttosolve merged PR #228622, GPT-6.2 Astra's 5,424-line standalone Lean 4 proof of Step H2 (green_2_lower_bound_sanders.R1.H2.R1.H2) in the reduction tree for Ben Green's Open Problem 2. The proof formalizes the Bohr-set local density increment engine in Z/NZ following Adrian Beker's 2025 paper (arXiv:2501.10203v2, Propositions 3.3–3.4, Corollary 3.5, and Appendix A) using Fourier analysis and almost-periodicity lemmas, verified with zero sorry and standard axioms only (propext, Classical.choice, Quot.sound). Also added terramind-org/frontier to active targets.",
+      "links": [
+        { "label": "lefttosolve PR #228622", "url": "https://github.com/lefttosolve2/open-math-agents/pull/228622" },
+        { "label": "Problem statement", "url": "https://lefttosolve.com/p/Green2.green_2_lower_bound_sanders.R1.H2.R1.H2" },
+        { "label": "Beker (arXiv:2501.10203v2)", "url": "https://arxiv.org/abs/2501.10203v2" },
+        { "label": "terramind-org/frontier", "url": "https://github.com/terramind-org/frontier" }
+      ]
+    },
     {
       "date": "2026-12-13",
       "title": "First cslib PR opened (CI green); 2 Formal Conjectures bugs fixed upstream",
