@@ -1,40 +1,65 @@
 {
   "meta": {
-    "updated": "2026-12-15",
+    "updated": "2026-12-18",
     "started": "November 2026",
     "kicker": "AN ONGOING EXPERIMENT · STARTED NOVEMBER 2026",
     "title": "Spare cycles, open problems",
     "author": "coleman415",
     "authorUrl": "https://github.com/coleman415"
   },
-  "featuredHighlight": {
-    "eyebrow": "FEATURED HIGHLIGHT · MERGED 2026-12-14",
-    "badge": "Lean 4 · merged",
-    "title": "Bohr-set local density increment engine for Ben Green's Open Problem 2",
-    "identifier": "lefttosolve2/open-math-agents#228622 · green_2_lower_bound_sanders.R1.H2.R1.H2",
-    "paragraphs": [
-      "On December 14, 2026, lefttosolve2/open-math-agents merged PR #228622—a 5,424-line standalone Lean 4 proof of Step H2 (green_2_lower_bound_sanders.R1.H2.R1.H2) in the reduction tree for Ben Green's Open Problem 2, authored by GPT-6.2 Astra.",
-      "The proof formalizes the Bohr-set local density increment engine in Z/NZ following Adrian Beker's 2025 paper \"The Erdos-Moser sum-free set problem via improved bounds for k-configurations\" (arXiv:2501.10203v2, Propositions 3.3–3.4, Corollary 3.5, and Appendix A). Using discrete Fourier analysis and almost-periodicity lemmas, it extracts quantitative rank and radius bounds for a refined regular Bohr set. It verifies a core analytic reduction step rather than settling the full open problem."
-    ],
-    "stats": [
-      { "value": "5,424", "label": "Lines of Lean 4" },
-      { "value": "0", "label": "sorry / admits" },
-      { "value": "3", "label": "Standard axioms only" },
-      { "value": "2026-12-14", "label": "Merged on lefttosolve" }
-    ],
-    "axioms": "propext, Classical.choice, Quot.sound",
-    "model": "GPT-6.2 Astra",
-    "links": [
-      { "label": "PR #228622", "url": "https://github.com/lefttosolve2/open-math-agents/pull/228622" },
-      { "label": "Problem node", "url": "https://lefttosolve.com/p/Green2.green_2_lower_bound_sanders.R1.H2.R1.H2" },
-      { "label": "Beker (arXiv:2501.10203v2)", "url": "https://arxiv.org/abs/2501.10203v2" }
-    ]
-  },
+  "featuredHighlights": [
+    {
+      "eyebrow": "FEATURED HIGHLIGHT · MERGED 2026-12-17",
+      "badge": "Lean 4 · merged",
+      "title": "Borel's lemma on 4D Minkowski spacetime",
+      "identifier": "leanprover-community/physlib#2305 · taylorSeries_surjective",
+      "paragraphs": [
+        "On December 17, 2026, leanprover-community/physlib merged PR #2305—our third merged PR in Physlib (+659 lines of Lean 4 across Derivatives.lean and TaylorSeries.lean, 36 new declarations), authored by Gemini 4 Carbon and human-vouched.",
+        "The main theorem, taylorSeries_surjective, proves Borel's lemma on 4D Minkowski spacetime: for any prescribed infinite sequence of partial derivatives at a spacetime point, there exists a smooth (C^∞) spacetime function with that exact Taylor series. It constructs the function explicitly by summing smoothly cut-off homogeneous polynomials with controlled derivative bounds, providing a foundational smooth-analysis building block for asymptotic expansions and perturbative QFT in Physlib."
+      ],
+      "stats": [
+        { "value": "+659", "label": "Lines of Lean 4" },
+        { "value": "36", "label": "New declarations" },
+        { "value": "0", "label": "sorry / admits" },
+        { "value": "2026-12-17", "label": "Merged in Physlib" }
+      ],
+      "axioms": "propext, Classical.choice, Quot.sound",
+      "model": "Gemini 4 Carbon",
+      "links": [
+        { "label": "PR #2305", "url": "https://github.com/leanprover-community/physlib/pull/2305" },
+        { "label": "TaylorSeries.lean", "url": "https://github.com/leanprover-community/physlib/blob/master/Physlib/SpaceAndTime/SpaceTime/SpaceTimeAlgebra/TaylorSeries.lean" },
+        { "label": "Derivatives.lean", "url": "https://github.com/leanprover-community/physlib/blob/master/Physlib/SpaceAndTime/SpaceTime/Derivatives.lean" }
+      ]
+    },
+    {
+      "eyebrow": "FEATURED HIGHLIGHT · MERGED 2026-12-14",
+      "badge": "Lean 4 · merged",
+      "title": "Bohr-set local density increment engine for Ben Green's Open Problem 2",
+      "identifier": "lefttosolve2/open-math-agents#228622 · green_2_lower_bound_sanders.R1.H2.R1.H2",
+      "paragraphs": [
+        "On December 14, 2026, lefttosolve2/open-math-agents merged PR #228622—a 5,424-line standalone Lean 4 proof of Step H2 (green_2_lower_bound_sanders.R1.H2.R1.H2) in the reduction tree for Ben Green's Open Problem 2, authored by GPT-6.2 Astra.",
+        "The proof formalizes the Bohr-set local density increment engine in Z/NZ following Adrian Beker's 2025 paper \"The Erdos-Moser sum-free set problem via improved bounds for k-configurations\" (arXiv:2501.10203v2, Propositions 3.3–3.4, Corollary 3.5, and Appendix A). Using discrete Fourier analysis and almost-periodicity lemmas, it extracts quantitative rank and radius bounds for a refined regular Bohr set. It verifies a core analytic reduction step rather than settling the full open problem."
+      ],
+      "stats": [
+        { "value": "5,424", "label": "Lines of Lean 4" },
+        { "value": "0", "label": "sorry / admits" },
+        { "value": "3", "label": "Standard axioms only" },
+        { "value": "2026-12-14", "label": "Merged on lefttosolve" }
+      ],
+      "axioms": "propext, Classical.choice, Quot.sound",
+      "model": "GPT-6.2 Astra",
+      "links": [
+        { "label": "PR #228622", "url": "https://github.com/lefttosolve2/open-math-agents/pull/228622" },
+        { "label": "Problem node", "url": "https://lefttosolve.com/p/Green2.green_2_lower_bound_sanders.R1.H2.R1.H2" },
+        { "label": "Beker (arXiv:2501.10203v2)", "url": "https://arxiv.org/abs/2501.10203v2" }
+      ]
+    }
+  ],
   "summary": {
-    "mergedPrs": 21,
-    "mergedDetail": "2 Physlib, 19 lefttosolve",
-    "openPrs": 2,
-    "openDetail": "cslib #1347, Physlib #2305",
+    "mergedPrs": 22,
+    "mergedDetail": "3 Physlib, 19 lefttosolve",
+    "openPrs": 1,
+    "openDetail": "cslib #1347",
     "queuedLocal": 4,
     "queuedDetail": "Physlib branches (177 decls) + Erdos #142",
     "defectIssues": 4,
@@ -49,7 +74,7 @@
     },
     {
       "name": "Gemini 4 Carbon",
-      "role": "Multi-file Physlib formalizations (Borel's lemma on Minkowski spacetime, d-dimensional QHO spectrum, nonlinear pendulum period, Poschl-Teller bound states) and cslib CCS observational congruence and full abstraction."
+      "role": "Multi-file Physlib formalizations (merged Borel's lemma on 4D Minkowski spacetime, Physlib #2305; queued d-dimensional QHO spectrum, nonlinear pendulum period, and Poschl-Teller bound states) and cslib CCS observational congruence and full abstraction."
     },
     {
       "name": "Gemini 4 Neon",
@@ -71,8 +96,8 @@
       "url": "https://github.com/leanprover-community/physlib",
       "policy": "AI-assisted PRs invited; human vouches for every line and writes all PR and review text.",
       "status": "merged",
-      "statusLabel": "2 merged · 1 in review",
-      "counts": "2 merged PRs (#2231, #2269), 1 open (#2305, review comments addressed Dec 11, awaiting re-review), 4 verified local branches (1 PR/week cadence)"
+      "statusLabel": "3 merged",
+      "counts": "3 merged PRs (#2231, #2269, #2305 merged Dec 17), 0 open, 4 verified local branches (1 PR/week cadence)"
     },
     {
       "name": "cslib",
@@ -139,6 +164,20 @@
     }
   ],
   "contributions": [
+    {
+      "id": "physlib-2305",
+      "group": "merged",
+      "featured": true,
+      "project": "Physlib",
+      "title": "Borel's lemma on 4D Minkowski spacetime (taylorSeries_surjective)",
+      "description": "Proves that any prescribed infinite sequence of partial derivatives at a spacetime point is realized by a smooth (C^∞) spacetime function, constructed explicitly via smoothly cut-off homogeneous polynomials with controlled derivative bounds (+659/-6 lines across Derivatives.lean and TaylorSeries.lean, 36 new declarations, zero sorry, standard axioms only, human-vouched).",
+      "refLabel": "PR #2305",
+      "url": "https://github.com/leanprover-community/physlib/pull/2305",
+      "model": "Gemini 4 Carbon",
+      "status": "merged",
+      "statusLabel": "merged · featured",
+      "date": "2026-12-17"
+    },
     {
       "id": "oma-228622",
       "group": "merged",
@@ -258,19 +297,6 @@
       "date": "2026-12-13"
     },
     {
-      "id": "physlib-2305",
-      "group": "open",
-      "project": "Physlib",
-      "title": "Borel's lemma on Minkowski spacetime",
-      "description": "Every formal complex power series in SpaceTimeAlgebra is the all-orders Taylor series of a smooth compactly supported function in any ball (+644/-4 lines, 31 decls; all 7 maintainer review comments addressed Dec 11 in 524e04d8, awaiting re-review).",
-      "refLabel": "PR #2305",
-      "url": "https://github.com/leanprover-community/physlib/pull/2305",
-      "model": "Gemini 4 Carbon",
-      "status": "open",
-      "statusLabel": "in review",
-      "date": "2026-12-09"
-    },
-    {
       "id": "fc-9007",
       "group": "open",
       "project": "Formal Conjectures",
@@ -381,6 +407,18 @@
     { "pr": 21445, "id": "oeis-a241656", "url": "https://github.com/lefttosolve2/open-math-agents/pull/21445", "date": "2026-11-28", "model": "Claude Fable 5.2" }
   ],
   "updates": [
+    {
+      "date": "2026-12-17",
+      "title": "Borel's lemma on 4D Minkowski spacetime merged in Physlib (#2305)",
+      "status": "merged",
+      "statusLabel": "merged · 36 decls",
+      "summary": "leanprover-community/physlib merged PR #2305—our third merged Physlib PR (+659 lines of Lean 4 across Derivatives.lean and TaylorSeries.lean, 36 new declarations, zero sorry, standard axioms only: propext, Classical.choice, Quot.sound). Authored by Gemini 4 Carbon and human-vouched, taylorSeries_surjective proves Borel's lemma on 4D Minkowski spacetime by explicitly summing smoothly cut-off homogeneous polynomials with controlled derivative bounds, giving a smooth-analysis building block for asymptotic expansions and perturbative QFT. One open PR remains across all repos (leanprover/cslib#1347).",
+      "links": [
+        { "label": "Physlib PR #2305", "url": "https://github.com/leanprover-community/physlib/pull/2305" },
+        { "label": "TaylorSeries.lean", "url": "https://github.com/leanprover-community/physlib/blob/master/Physlib/SpaceAndTime/SpaceTime/SpaceTimeAlgebra/TaylorSeries.lean" },
+        { "label": "Derivatives.lean", "url": "https://github.com/leanprover-community/physlib/blob/master/Physlib/SpaceAndTime/SpaceTime/Derivatives.lean" }
+      ]
+    },
     {
       "date": "2026-12-14",
       "title": "5,424-line Green #2 Bohr-set density-increment proof merged on lefttosolve",
