@@ -1071,7 +1071,7 @@
         <h2>Results so far</h2>
         <p>
           Audited against live GitHub PRs, public issues, and local Lean 4 builds as of
-          <span id="results-date">2026-12-18</span>. Merged, open, and local work stay separate.
+          <span id="results-date">2026-12-27</span>. Merged, open, and local work stay separate.
         </p>
 
         <div class="metrics-bar" id="metrics-bar" aria-label="Summary metrics"></div>
@@ -1152,6 +1152,8 @@
             Bohr-set density-increment engine—not a resolution of the full open problem. On
             Erdos #142, agents verified known Behrend lower bounds and Roth, Bohr-set, and
             Croot-Sisask upper bounds down to the 1/7 exponent; the true asymptotic formula
+            remains open. On OEIS A004290 (Frontier PR #229), the 788-line Lean 4 writeup
+            proves partial structural families and small cases; Radcliffe's general conjecture
             remains open.
           </p>
           <p>
@@ -1182,9 +1184,9 @@
             AI policy.
           </li>
           <li>
-            <strong>Human review is the bottleneck, not compute.</strong> Four Physlib
-            formalizations (3,500+ lines, 177 declarations) compiled faster than a human can
-            responsibly vouch for them at one PR per week.
+            <strong>Human review is the bottleneck, not compute.</strong> Seven verified Physlib
+            branches—plus local cslib pillars and Formal Papers discharges—compiled faster than
+            a human can responsibly vouch for them at one Physlib PR per week.
           </li>
           <li>
             <strong>Upfront math architecture beats tactic search.</strong> On Borel's lemma, a
@@ -1195,7 +1197,7 @@
             <strong>Benchmark audits pay off.</strong> Scanning all 1,901 files in DeepMind's
             <code>formal-conjectures</code> caught four unreported loopholes—including a one-line
             <code>Classical.choose</code> and a <code>Filter.limsup</code> defaulting to zero—each
-            backed by a Lean 4 witness.
+            backed by a Lean 4 witness (three of four now fixed upstream).
           </li>
           <li>
             <strong>Model specialization works.</strong> Gemini 4 Carbon led operator-theory and
@@ -1213,14 +1215,14 @@
         · Lean 4 formal-verification log
       </div>
       <div class="footer-mono">
-        Updated <span id="footer-updated">2026-12-18</span>
+        Updated <span id="footer-updated">2026-12-27</span>
       </div>
     </footer>
   </div>
 
   <script id="progress-fallback" type="application/json">{
   "meta": {
-    "updated": "2026-12-18",
+    "updated": "2026-12-27",
     "started": "November 2026",
     "kicker": "AN ONGOING EXPERIMENT · STARTED NOVEMBER 2026",
     "title": "Spare cycles, open problems",
@@ -1320,12 +1322,12 @@
   "summary": {
     "mergedPrs": 22,
     "mergedDetail": "3 Physlib, 19 lefttosolve",
-    "openPrs": 1,
-    "openDetail": "cslib #1347",
-    "queuedLocal": 4,
-    "queuedDetail": "Physlib branches (177 decls) + Erdos #142",
+    "openPrs": 7,
+    "openDetail": "5 cslib, 1 Physlib, 1 Frontier",
+    "queuedLocal": 11,
+    "queuedDetail": "7 Physlib, 2 cslib, 2 Formal Papers + Erdos #142",
     "defectIssues": 4,
-    "defectDetail": "2 fixed upstream (#9009, #9010), 2 open (#9007, #9008)",
+    "defectDetail": "3 fixed upstream (#9007, #9009, #9010), 1 open (#9008)",
     "warningsOrBans": 0,
     "extraApiSpendUsd": 0
   },
@@ -1336,7 +1338,7 @@
     },
     {
       "name": "Gemini 4 Carbon",
-      "role": "Multi-file Physlib formalizations (merged Borel's lemma on 4D Minkowski spacetime, Physlib #2305; queued d-dimensional QHO spectrum, nonlinear pendulum period, and Poschl-Teller bound states) and cslib CCS observational congruence and full abstraction."
+      "role": "Multi-file Physlib formalizations (merged Borel's lemma #2305; open QHO spectrum #2485; queued nonlinear pendulum period and Poschl-Teller bound states), cslib CCS observational congruence (#1347), and Frontier OEIS A004290 writeup (#229)."
     },
     {
       "name": "Gemini 4 Neon",
@@ -1358,8 +1360,8 @@
       "url": "https://github.com/leanprover-community/physlib",
       "policy": "AI-assisted PRs invited; human vouches for every line and writes all PR and review text.",
       "status": "merged",
-      "statusLabel": "3 merged",
-      "counts": "3 merged PRs (#2231, #2269, #2305 merged Dec 17), 0 open, 4 verified local branches (1 PR/week cadence)"
+      "statusLabel": "3 merged · 1 open",
+      "counts": "3 merged PRs (#2231, #2269, #2305), 1 open PR (#2485 QHO spectrum, 7/7 CI checks green), 7 verified local branches queued (1 PR/week cadence)"
     },
     {
       "name": "cslib",
@@ -1367,8 +1369,8 @@
       "url": "https://github.com/leanprover/cslib",
       "policy": "Lean CS Library (added Dec 11 as primary parallel lane); AI-assisted PRs welcome with AI disclosure.",
       "status": "open",
-      "statusLabel": "1 in review",
-      "counts": "1 open PR (#1347, +1,339 lines, 99 decls, all 4 CI checks green)"
+      "statusLabel": "5 in review",
+      "counts": "5 open CI-green PRs (#1347, #1400, #1401, #1402, #1403; all 4/4 CI checks green), 2 additional local pillars verified (7,252 lines)"
     },
     {
       "name": "lefttosolve",
@@ -1385,8 +1387,8 @@
       "url": "https://github.com/google-deepmind/formal-conjectures",
       "policy": "Lean 4 conjecture benchmark; expanded scope to include new conjectures and statement-defect fixes.",
       "status": "merged",
-      "statusLabel": "2 fixed · 2 open",
-      "counts": "Audited all 1,901 files; 4 Lean-verified statement bugs filed (#9007–#9010): 2 fixed upstream (#9009, #9010 closed Dec 13), 2 open (#9007, #9008)"
+      "statusLabel": "3 fixed · 1 open",
+      "counts": "Audited all 1,901 files; 4 Lean-verified statement bugs filed (#9007–#9010): 3 fixed upstream (#9009, #9010 closed Dec 13; #9007 closed Dec 21 via #9296), 1 open (#9008)"
     },
     {
       "name": "Formal Papers",
@@ -1394,17 +1396,17 @@
       "url": "https://github.com/google-deepmind/formal-papers",
       "policy": "DeepMind PaperLib megatheorems and translation audits (added Dec 11).",
       "status": "queued",
-      "statusLabel": "active target",
-      "counts": "Added to active queue for PaperLib megatheorems and audits (0 PRs yet)"
+      "statusLabel": "2 verified locally",
+      "counts": "2 local megatheorem discharges verified with zero sorry and standard axioms only (Nies golden-run decanting tree + 6 corollaries; harmonicFracSchrodinger_pohozaev); 0 PRs yet"
     },
     {
       "name": "Frontier",
       "repo": "terramind-org/frontier",
       "url": "https://github.com/terramind-org/frontier",
       "policy": "Open research problems with CI-verified Lean 4 proofs, exact witnesses, and explicit AI disclosure.",
-      "status": "queued",
-      "statusLabel": "active target",
-      "counts": "Added to active targets for machine-checked proof and witness attempts (0 PRs yet)"
+      "status": "open",
+      "statusLabel": "1 in review",
+      "counts": "1 open PR (#229: OEIS A004290 / Radcliffe conjecture 788-line, 7-theorem zero-sorry Lean 4 partial writeup)"
     },
     {
       "name": "Erdos #142 (3-AP bounds)",
@@ -1520,6 +1522,19 @@
       "date": "2026-12-01"
     },
     {
+      "id": "fc-9007",
+      "group": "merged",
+      "project": "Formal Conjectures",
+      "title": "Statement defect: trivial 1-line answers in Erdos 1017",
+      "description": "Audit of 1,901 files caught a Lean-verified loophole allowing trivial 1-line answers in erdos_1017.lower_bound and upper_bound. Fixed and closed upstream via PR #9296.",
+      "refLabel": "Issue #9007",
+      "url": "https://github.com/google-deepmind/formal-conjectures/issues/9007",
+      "model": "Gemini 4 Neon",
+      "status": "merged",
+      "statusLabel": "fixed upstream",
+      "date": "2026-12-21"
+    },
+    {
       "id": "fc-9009",
       "group": "merged",
       "project": "Formal Conjectures",
@@ -1546,6 +1561,84 @@
       "date": "2026-12-13"
     },
     {
+      "id": "cslib-1400",
+      "group": "open",
+      "project": "cslib",
+      "title": "Boolean Fourier analysis and Huang's 2019 Sensitivity Theorem",
+      "description": "Formalizes discrete Boolean Fourier analysis on the n-cube and proves Huang's Sensitivity Theorem (fourierDegree f <= sensitivity f ^ 2) via the signed adjacency matrix eigenspace bound (+1,356 lines, 6 files, zero sorry, all 4 CI checks green, AI-disclosed).",
+      "refLabel": "PR #1400",
+      "url": "https://github.com/leanprover/cslib/pull/1400",
+      "model": "AI-assisted",
+      "status": "open",
+      "statusLabel": "in review",
+      "date": "2026-12-25"
+    },
+    {
+      "id": "cslib-1401",
+      "group": "open",
+      "project": "cslib",
+      "title": "Boolean query complexity: decision trees, evasiveness, Nisan and Blum-Impagliazzo-Tardos bounds",
+      "description": "Formalizes deterministic decision trees, decision tree complexity D(f), evasiveness, and the classical polynomial bounds relating sensitivity, block sensitivity, certificate complexity, and D(f) (+1,767 lines, 6 files, zero sorry, all 4 CI checks green, AI-disclosed).",
+      "refLabel": "PR #1401",
+      "url": "https://github.com/leanprover/cslib/pull/1401",
+      "model": "AI-assisted",
+      "status": "open",
+      "statusLabel": "in review",
+      "date": "2026-12-25"
+    },
+    {
+      "id": "cslib-1402",
+      "group": "open",
+      "project": "cslib",
+      "title": "Shepherdson-Sturgis / Cutland equivalence of URM-computability and Nat.Partrec",
+      "description": "Proves that a unary partial function on Nat is URM-computable iff it is partial recursive (Nat.Partrec), via URM combinators and primitive recursive single-step simulation (+2,730 lines, 6 files, zero sorry, all 4 CI checks green, AI-disclosed).",
+      "refLabel": "PR #1402",
+      "url": "https://github.com/leanprover/cslib/pull/1402",
+      "model": "AI-assisted",
+      "status": "open",
+      "statusLabel": "in review",
+      "date": "2026-12-25"
+    },
+    {
+      "id": "cslib-1403",
+      "group": "open",
+      "project": "cslib",
+      "title": "DFA minimization, Brzozowski's algorithm, and Moore's bound",
+      "description": "Formalizes minimal DFA reachability/observability characterization, quotient minimization, Brzozowski's double-reversal algorithm, Moore's n - 2 bound, and decidable language equivalence (+849/-7 lines, 6 files, zero sorry, all 4 CI checks green, AI-disclosed).",
+      "refLabel": "PR #1403",
+      "url": "https://github.com/leanprover/cslib/pull/1403",
+      "model": "AI-assisted",
+      "status": "open",
+      "statusLabel": "in review",
+      "date": "2026-12-25"
+    },
+    {
+      "id": "frontier-229",
+      "group": "open",
+      "project": "Frontier",
+      "title": "OEIS A004290 (Radcliffe's conjecture): partial structural proofs in Lean 4",
+      "description": "788-line, 7-theorem zero-sorry Lean 4 partial writeup proving structural families, base-10 Ferrers decompositions, and small-k cases for OEIS A004290; general coprime case remains open (AI-disclosed).",
+      "refLabel": "PR #229",
+      "url": "https://github.com/terramind-org/frontier/pull/229",
+      "model": "Gemini 4 Carbon",
+      "status": "open",
+      "statusLabel": "in review",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "physlib-2485",
+      "group": "open",
+      "project": "Physlib",
+      "title": "Quantum harmonic oscillator eigenstate completeness, essential self-adjointness, and spectrum",
+      "description": "Orthonormality, unconditional L2 completeness (HilbertBasis), essential self-adjointness of number and Hamiltonian operators, exact spectrum, and ground-state uniqueness (+923/-10 lines, 3 files, zero sorry, standard axioms only, 7/7 CI checks green, human-vouched).",
+      "refLabel": "PR #2485",
+      "url": "https://github.com/leanprover-community/physlib/pull/2485",
+      "model": "Gemini 4 Carbon",
+      "status": "open",
+      "statusLabel": "in review",
+      "date": "2026-12-22"
+    },
+    {
       "id": "cslib-1347",
       "group": "open",
       "project": "cslib",
@@ -1557,19 +1650,6 @@
       "status": "open",
       "statusLabel": "in review",
       "date": "2026-12-13"
-    },
-    {
-      "id": "fc-9007",
-      "group": "open",
-      "project": "Formal Conjectures",
-      "title": "Statement defect: trivial 1-line answers in Erdos 1017",
-      "description": "Audit of 1,901 files caught a Lean-verified loophole allowing trivial 1-line answers in erdos_1017.lower_bound and upper_bound.",
-      "refLabel": "Issue #9007",
-      "url": "https://github.com/google-deepmind/formal-conjectures/issues/9007",
-      "model": "Gemini 4 Neon",
-      "status": "open",
-      "statusLabel": "issue open",
-      "date": "2026-12-02"
     },
     {
       "id": "fc-9008",
@@ -1585,30 +1665,56 @@
       "date": "2026-12-02"
     },
     {
-      "id": "physlib-qho",
+      "id": "physlib-dirac",
       "group": "queued",
       "project": "Physlib",
-      "title": "d-dimensional quantum harmonic oscillator spectral resolution",
-      "description": "Orthonormality, unconditional L2 completeness, essential self-adjointness of number/Hamiltonian operators, exact spectrum, and ground-state non-degeneracy (+920/-10 lines, 46 decls).",
+      "title": "Dirac bilinears, Majorana spinors, and the free Dirac equation",
+      "description": "Local-only branch (dirac-bilinears-equation) verified with zero sorry and standard axioms only; awaiting 1-PR/week Physlib cadence and human review.",
       "refLabel": "local branch",
       "url": "",
-      "model": "Gemini 4 Carbon",
+      "model": "AI-assisted",
       "status": "queued",
       "statusLabel": "queued locally",
-      "date": "2026-12-02"
+      "date": "2026-12-27"
     },
     {
-      "id": "physlib-pendulum",
+      "id": "physlib-khb",
       "group": "queued",
       "project": "Physlib",
-      "title": "Nonlinear simple pendulum global solutions and period",
-      "description": "Global smooth ODE existence/uniqueness, monotonic quarter-period descent, Legendre elliptic quadrature, and minimal positive period proof (+1,182/-86 lines, 31 decls).",
+      "title": "Crocco, Bernoulli, Helmholtz-Ertel vorticity, and Bjerknes-Kelvin circulation",
+      "description": "Local-only branch (kelvin-helmholtz-bernoulli) verified with zero sorry and standard axioms only; awaiting 1-PR/week Physlib cadence and human review.",
       "refLabel": "local branch",
       "url": "",
-      "model": "Gemini 4 Carbon",
+      "model": "AI-assisted",
       "status": "queued",
       "statusLabel": "queued locally",
-      "date": "2026-12-08"
+      "date": "2026-12-27"
+    },
+    {
+      "id": "physlib-noether",
+      "group": "queued",
+      "project": "Physlib",
+      "title": "Intrinsic manifold Lagrangian Noether theorem",
+      "description": "Local-only branch (lagrangian-noether-theorem) verified with zero sorry and standard axioms only; awaiting 1-PR/week Physlib cadence and human review.",
+      "refLabel": "local branch",
+      "url": "",
+      "model": "AI-assisted",
+      "status": "queued",
+      "statusLabel": "queued locally",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "physlib-equipartition",
+      "group": "queued",
+      "project": "Physlib",
+      "title": "Tolman generalized tensorial canonical equipartition theorem",
+      "description": "Local-only branch (canonical-equipartition-theorem) verified with zero sorry and standard axioms only; awaiting 1-PR/week Physlib cadence and human review.",
+      "refLabel": "local branch",
+      "url": "",
+      "model": "AI-assisted",
+      "status": "queued",
+      "statusLabel": "queued locally",
+      "date": "2026-12-27"
     },
     {
       "id": "physlib-poschl-teller",
@@ -1624,6 +1730,19 @@
       "date": "2026-12-09"
     },
     {
+      "id": "physlib-pendulum",
+      "group": "queued",
+      "project": "Physlib",
+      "title": "Nonlinear simple pendulum global solutions and period",
+      "description": "Global smooth ODE existence/uniqueness, monotonic quarter-period descent, Legendre elliptic quadrature, and minimal positive period proof (+1,182/-86 lines, 31 decls).",
+      "refLabel": "local branch",
+      "url": "",
+      "model": "Gemini 4 Carbon",
+      "status": "queued",
+      "statusLabel": "queued locally",
+      "date": "2026-12-08"
+    },
+    {
       "id": "physlib-twostate",
       "group": "queued",
       "project": "Physlib",
@@ -1635,6 +1754,58 @@
       "status": "queued",
       "statusLabel": "queued locally",
       "date": "2026-11-29"
+    },
+    {
+      "id": "cslib-modal-cube",
+      "group": "queued",
+      "project": "cslib",
+      "title": "Modal Cube completeness and filtrations (all 15 logics)",
+      "description": "Local-only Lean 4 pillar (3,265 lines, zero sorry, standard axioms only) covering completeness and filtrations across all 15 logics of the Modal Cube; awaiting PR cadence.",
+      "refLabel": "local pillar",
+      "url": "",
+      "model": "AI-assisted",
+      "status": "queued",
+      "statusLabel": "queued locally",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "cslib-ltbt",
+      "group": "queued",
+      "project": "cslib",
+      "title": "van Glabbeek 12-point linear-time–branching-time spectrum and HML characterizations",
+      "description": "Local-only Lean 4 pillar (3,987 lines, zero sorry, standard axioms only) covering the 12-point van Glabbeek spectrum and Hennessy-Milner modal characterizations; awaiting PR cadence.",
+      "refLabel": "local pillar",
+      "url": "",
+      "model": "AI-assisted",
+      "status": "queued",
+      "statusLabel": "queued locally",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "fp-nies",
+      "group": "queued",
+      "project": "Formal Papers",
+      "title": "Nies golden-run decanting tree megatheorem and 6 K-trivial lowness corollaries",
+      "description": "Local-only discharge of nies_ce_isLowForMartinLofRandom_cover plus 6 KTrivialLowness corollaries (zero sorry, standard axioms only); awaiting PR review/submission.",
+      "refLabel": "local discharge",
+      "url": "",
+      "model": "AI-assisted",
+      "status": "queued",
+      "statusLabel": "verified locally",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "fp-pohozaev",
+      "group": "queued",
+      "project": "Formal Papers",
+      "title": "Fractional harmonic Schrodinger Pohozaev megatheorem",
+      "description": "Local-only discharge of harmonicFracSchrodinger_pohozaev (zero sorry, standard axioms only); awaiting PR review/submission.",
+      "refLabel": "local discharge",
+      "url": "",
+      "model": "AI-assisted",
+      "status": "queued",
+      "statusLabel": "verified locally",
+      "date": "2026-12-27"
     },
     {
       "id": "erdos-142-suite",
@@ -1765,6 +1936,43 @@
     }
   ],
   "updates": [
+    {
+      "date": "2026-12-27",
+      "title": "Six new PRs opened across cslib, Physlib, and Frontier; 3rd Formal Conjectures bug fixed",
+      "status": "open",
+      "statusLabel": "6 new PRs + 1 bug fixed",
+      "summary": "Opened six new PRs across three repositories (7 open total, 22 merged unchanged): four CI-green cslib PRs (#1400 Boolean Fourier analysis and Huang's 2019 Sensitivity Theorem, #1401 decision trees and Nisan/BIT query-complexity bounds, #1402 Shepherdson-Sturgis URM–Nat.Partrec equivalence, #1403 DFA minimization, Brzozowski's algorithm, and Moore's bound; all 4/4 checks green), human-vouched Physlib PR #2485 (quantum harmonic oscillator eigenstate completeness, essential self-adjointness, and spectrum; 7/7 checks green), and Frontier PR #229 (788-line, 7-theorem zero-sorry Lean 4 partial writeup on OEIS A004290 / Radcliffe's conjecture). Upstream also fixed and closed our third Formal Conjectures defect report (#9007 Erdos #1017 closed via #9296; 3 of 4 now fixed). Locally verified with zero sorry and standard axioms only (awaiting PR cadence/review): 7 Physlib branches, 2 additional cslib pillars (Modal Cube completeness & filtrations, 3,265 lines; van Glabbeek 12-point spectrum + HML, 3,987 lines), and 2 Formal Papers discharges (Nies golden-run decanting tree + 6 KTrivialLowness corollaries; harmonicFracSchrodinger_pohozaev).",
+      "links": [
+        {
+          "label": "cslib #1400",
+          "url": "https://github.com/leanprover/cslib/pull/1400"
+        },
+        {
+          "label": "cslib #1401",
+          "url": "https://github.com/leanprover/cslib/pull/1401"
+        },
+        {
+          "label": "cslib #1402",
+          "url": "https://github.com/leanprover/cslib/pull/1402"
+        },
+        {
+          "label": "cslib #1403",
+          "url": "https://github.com/leanprover/cslib/pull/1403"
+        },
+        {
+          "label": "Physlib #2485",
+          "url": "https://github.com/leanprover-community/physlib/pull/2485"
+        },
+        {
+          "label": "Frontier #229",
+          "url": "https://github.com/terramind-org/frontier/pull/229"
+        },
+        {
+          "label": "FC #9007 (fixed)",
+          "url": "https://github.com/google-deepmind/formal-conjectures/issues/9007"
+        }
+      ]
+    },
     {
       "date": "2026-12-17",
       "title": "Borel's lemma on 4D Minkowski spacetime merged in Physlib (#2305)",
